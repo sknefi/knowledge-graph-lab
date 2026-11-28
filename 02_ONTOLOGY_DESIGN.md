@@ -2,7 +2,7 @@
 
 ## Purpose and Files
 
-The ontology follows the [domain, rules, and eight competency questions](01_DOMAIN_AND_PURPOSE.md). It contains **7 named classes and 10 domain properties**: 5 object properties and 5 datatype properties.
+The ontology follows the [domain, rules, and nine competency questions](01_DOMAIN_AND_PURPOSE.md). It contains **7 named classes and 12 domain properties**: 5 object properties and 7 datatype properties. Classes and properties are aligned with Schema.org, as described in [Existing vocabularies](03_VOCABULARY_RESEARCH.md).
 
 - [ontology.ttl](ontology.ttl): the formal ontology in Turtle.
 - This document: the model description, conceptual diagram, competency question mapping, and a brief consistency check result.
@@ -13,7 +13,9 @@ Prefixes and identifiers:
 | --- | --- |
 | Ontology | `https://example.org/it-learning/ontology` |
 | Prefix `onto:` | `https://example.org/it-learning/ontology#` |
-| Future data objects, prefix `data:` | `https://example.org/it-learning/data/` |
+| Data objects, prefix `data:` | `https://example.org/it-learning/data/` |
+| Schema.org, prefix `schema:` | `https://schema.org/` |
+| SKOS, prefix `skos:` (links to ESCO in the data) | `http://www.w3.org/2004/02/skos/core#` |
 
 `example.org` provides a namespace for this academic model, rather than a published service. Term names, `rdfs:label` annotations, and `rdfs:comment` annotations are in English. The annotations use the language tag `@en`.
 
@@ -51,6 +53,8 @@ classDiagram
     class JobPosting {
         string name
         string description
+        decimal salaryEUR
+        string workMode
         anyURI website
     }
     class Course {
@@ -97,11 +101,13 @@ The number of links is not currently restricted by OWL cardinalities. Required l
 | `description` | `owl:Thing` | `xsd:string` | A description of a particular object. |
 | `priceEUR` | `Course` | `xsd:decimal` | The course price in EUR; `0.0` for a free course. |
 | `durationHours` | `Course` | `xsd:decimal` | Course duration in hours, including fractional values. |
+| `salaryEUR` | `JobPosting` | `xsd:decimal` | The advertised gross monthly salary in EUR; at most one per posting. |
+| `workMode` | `JobPosting` | `xsd:string` | The work arrangement: `remote`, `hybrid`, or `on-site`. |
 | `website` | `Organization` or `Course` or `JobPosting` | `xsd:anyURI` | The object's web address. |
 
 `name` and `description` are general properties with domain `owl:Thing`; they do not introduce another custom class. The domain of `website` is the **union** of three classes using `owl:unionOf`, rather than three separate `rdfs:domain` declarations, which would express an intersection.
 
-Prices use a single currency, EUR, and durations use a single unit, hours. An unknown price must not be replaced with zero; zero means the course is free. SHACL will define rules for required values, non-negative prices, and positive durations.
+Prices and salaries use a single currency, EUR, and durations use a single unit, hours. An unknown price must not be replaced with zero; zero means the course is free. SHACL will define rules for required values, non-negative prices, positive durations and salaries, and the allowed work modes.
 
 ## Axioms and Logical Rules
 
@@ -111,6 +117,10 @@ Prices use a single currency, EUR, and durations use a single unit, hours. An un
 4. `Company` and `CourseProvider` are not disjoint: one organization may have both roles.
 5. Every domain property has a domain and range; datatype properties specify a datatype.
 6. Every named class and domain property has `rdfs:label` and `rdfs:comment` annotations in English, tagged `@en`.
+7. `salaryEUR` is a functional property: a posting has at most one salary value.
+8. Five classes and ten properties are linked to Schema.org with `rdfs:subClassOf` and `rdfs:subPropertyOf`. The [vocabulary research](03_VOCABULARY_RESEARCH.md) lists the links and explains the choices.
+
+Only `salaryEUR` is functional. Making `offeredBy` functional would not enforce one employer per posting: OWL does not assume that different names denote different things, so a reasoner would conclude that two employers of one posting are the same company instead of reporting an error. The rule "each posting has one employer" is therefore checked by SHACL. For `salaryEUR` the functional axiom works, because two different numbers are always two different values; the reasoner reports a posting with two salaries as an inconsistency.
 
 Property domains and ranges support type inference. For example, a link `posting offeredBy organization` allows the organization to be inferred as a `Company`. These declarations do not replace checks for required information. Logical consistency and data completeness are separate checks.
 
@@ -128,26 +138,27 @@ The model follows the open-world semantics of RDF/OWL: a missing `hasSkill` link
 | CQ6 | `requiresSkill` | Count distinct postings requiring each skill. |
 | CQ7 | The elements of CQ4 and `priceEUR` | Divide price by the number of additional postings; compare only courses with a positive number of additional postings. |
 | CQ8 | `offeredBy`, `requiresSkill`, `hasSkill` | Count missing skills per posting and calculate the average per company. Include postings with zero missing skills. |
+| CQ9 | The elements of CQ4 and `salaryEUR` | Average the salaries of the additional postings for each course; compare only courses with a positive number of additional postings. |
 
-`name` supports readable results. `description`, `website`, and `durationHours` provide context and the supplementary information agreed in step 1.
+`name` supports readable results. `description`, `website`, and `durationHours` provide context and the supplementary information agreed in step 1. `workMode` allows the results of CQ5 to be filtered, for example to remote postings only.
 
 ## Rules for Future Data and Queries
 
 - Each skill has one stable identifier across profiles, postings, and courses. Different wording does not automatically create a new skill.
 - The `name` and `description` properties on data objects use `xsd:string` literals. Ontology annotations `rdfs:label` and `rdfs:comment` use English text tagged `@en`.
-- Price and duration are decimal values. A web address is an `xsd:anyURI` literal, rather than an ordinary string or a replacement for the object's IRI.
+- Price, duration, and salary are decimal values. A web address is an `xsd:anyURI` literal, rather than an ordinary string or a replacement for the object's IRI.
 - Courses are evaluated independently without changing the stored candidate profile. Skills are added hypothetically when calculating a recommendation.
-- The main ranking uses the number of additional postings, without incorporating price or duration. If several courses share the highest count, all of them answer the main question.
+- The main ranking uses the number of additional postings, without incorporating price, duration, or salary. If several courses share the highest count, all of them answer the main question.
 - Count distinct job postings, rather than their skills or paths through the graph.
 - This step defines the schema. The dataset is described in [Data overview](04_DATA.md); the final SPARQL queries will be prepared in step 5.
 
 ## Validation and Next Steps
 
-The Turtle ontology was parsed successfully and checked with the HermiT reasoner. It contains 7 named classes and 10 domain properties; all named classes are satisfiable, and no logical inconsistency was found. Every class and property has English `rdfs:label` and `rdfs:comment` annotations.
+The Turtle ontology was parsed successfully and checked with the HermiT reasoner, both alone and merged with the data. It contains 7 named classes and 12 domain properties; all named classes are satisfiable, and no logical inconsistency was found. Every class and property has English `rdfs:label` and `rdfs:comment` annotations.
 
-A small example confirmed that the recommendation rule counts only additional qualifying postings. The reasoner also correctly detected a deliberately invalid object belonging to both `Candidate` and `Skill`. The required SHACL shapes for checking data completeness and value constraints will be added in step 6.
+A small example confirmed that the recommendation rule counts only additional qualifying postings. The reasoner also correctly detected three deliberately invalid additions: an object belonging to both `Candidate` and `Skill`, a posting with two different salaries, and a candidate whose `hasSkill` link points to a job posting. The last case is inconsistent because the range of `hasSkill` makes the posting a `Skill`, which is disjoint with `JobPosting`. The required SHACL shapes for checking data completeness and value constraints will be added in step 6.
 
-We reviewed Schema.org, ESCO, and SKOS and decided to keep our current classes and properties. The [short vocabulary comparison](03_VOCABULARY_RESEARCH.md) explains why.
+We searched LOV and reviewed Schema.org, ESCO, and SKOS. We keep our own terms, align them with Schema.org, and link skills to ESCO. The [vocabulary research](03_VOCABULARY_RESEARCH.md) explains why.
 
 Technical references:
 

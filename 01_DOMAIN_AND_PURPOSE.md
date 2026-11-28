@@ -36,7 +36,7 @@ Recommendations should be explainable: alongside the course, the results should 
 - **Successful completion:** when estimating a course's benefit, assume the candidate gains every skill the course teaches. These skills are added to their original skills.
 - **Additional postings only:** exclude postings whose requirements were already covered before the course. Count each additional posting only once.
 - **Main criterion:** recommend courses based on the number of additional postings whose mandatory skills would all be covered after the course.
-- **Additional information:** record course price and duration for further comparisons; they do not change the main recommendation criterion.
+- **Additional information:** record course price and duration, and posting salary and work mode, for further comparisons; they do not change the main recommendation criterion.
 
 Evaluation is based on the skills and requirements recorded in the dataset. A posting becoming "accessible" means that its recorded skill requirements are met; it does not guarantee employment.
 
@@ -64,7 +64,8 @@ The candidate knows SQL. The course under consideration teaches Python.
 | CQ6 | Which skills are required by the largest number of job postings? |
 | CQ7 | Which course has the lowest price per additional accessible posting? |
 | CQ8 | On average, how many required skills is the candidate missing for postings from each company? |
+| CQ9 | Which course makes accessible the additional postings with the highest average salary? |
 
-**CQ4 is the main project question.** CQ2, CQ3, and CQ5 help explain the recommendation. CQ6-CQ8 provide analytical perspectives: frequency, the price-to-benefit ratio, and the average number of missing skills.
+**CQ4 is the main project question.** CQ2, CQ3, and CQ5 help explain the recommendation. CQ6-CQ9 provide analytical perspectives: frequency, the price-to-benefit ratio, the average number of missing skills, and the salary level of the newly accessible postings.
 
-For CQ7, compare only courses that make at least one additional posting accessible to the candidate.
+For CQ7 and CQ9, compare only courses that make at least one additional posting accessible to the candidate. CQ9 can rank courses differently from CQ4: a course may unlock fewer postings that pay more.
