@@ -1,0 +1,26 @@
+# CQ4: Which course would allow the candidate to meet the requirements of the largest number of additional postings?
+PREFIX onto: <https://example.org/it-learning/ontology#>
+PREFIX data: <https://example.org/it-learning/data/>
+
+SELECT ?courseName (COUNT(DISTINCT ?posting) AS ?additionalPostings)
+WHERE {
+  VALUES ?cand { data:sam-taylor }
+  ?course a onto:Course ;
+          onto:name ?courseName .
+  OPTIONAL {
+    ?posting a onto:JobPosting .
+    # not qualified before the course
+    FILTER EXISTS {
+      ?posting onto:requiresSkill ?s1 .
+      FILTER NOT EXISTS { ?cand onto:hasSkill ?s1 }
+    }
+    # qualified after the course
+    FILTER NOT EXISTS {
+      ?posting onto:requiresSkill ?s2 .
+      FILTER NOT EXISTS { ?cand onto:hasSkill ?s2 }
+      FILTER NOT EXISTS { ?course onto:teachesSkill ?s2 }
+    }
+  }
+}
+GROUP BY ?course ?courseName
+ORDER BY DESC(?additionalPostings) ?courseName

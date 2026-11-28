@@ -1,0 +1,168 @@
+PREFIX :     <https://example.org/it-learning/shapes#>
+PREFIX data: <https://example.org/it-learning/data/>
+PREFIX onto: <https://example.org/it-learning/ontology#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh:   <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  false;
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  data:data-engineering-basics;
+                 sh:resultMessage              "A course needs exactly one non-negative decimal price in EUR; 0 means free.";
+                 sh:resultPath                 onto:priceEUR;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:MinInclusiveConstraintComponent;
+                 sh:sourceShape                [] ;
+                 sh:value                      -50.0
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  data:data-engineering-basics;
+                 sh:resultMessage              "A course must teach at least one skill, and each must be a Skill.";
+                 sh:resultPath                 onto:teachesSkill;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:ClassConstraintComponent;
+                 sh:sourceShape                [] ;
+                 sh:value                      data:job-20
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  data:data-engineering-basics;
+                 sh:resultMessage              "A course needs exactly one provider, and it must be a CourseProvider.";
+                 sh:resultPath                 onto:providedBy;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:ClassConstraintComponent;
+                 sh:sourceShape                [] ;
+                 sh:value                      data:brightweb-studio
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  data:casey-novak;
+                 sh:resultMessage              "The candidate has no recorded skills, so no posting can match.";
+                 sh:resultPath                 onto:hasSkill;
+                 sh:resultSeverity             sh:Warning;
+                 sh:sourceConstraintComponent  sh:MinCountConstraintComponent;
+                 sh:sourceShape                [] 
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  data:kotlin;
+                 sh:resultMessage              "An exact match must be a single ESCO skill IRI.";
+                 sh:resultPath                 skos:exactMatch;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:NodeKindConstraintComponent;
+                 sh:sourceShape                _:b0;
+                 sh:value                      "Kotlin"
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  data:kotlin;
+                 sh:resultMessage              "An exact match must be a single ESCO skill IRI.";
+                 sh:resultPath                 skos:exactMatch;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:PatternConstraintComponent;
+                 sh:sourceShape                _:b0;
+                 sh:value                      "Kotlin"
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  data:data-engineering-basics;
+                 sh:resultMessage              "A course needs exactly one positive decimal duration in hours.";
+                 sh:resultPath                 onto:durationHours;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:MinCountConstraintComponent;
+                 sh:sourceShape                [] 
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  data:kotlin;
+                 sh:resultMessage              "A skill may only have a type, a name, a description, and ESCO links.";
+                 sh:resultPath                 onto:priceEUR;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:ClosedConstraintComponent;
+                 sh:sourceShape                :SkillShape;
+                 sh:value                      10.0
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  data:job-22;
+                 sh:resultMessage              "A website must be a single xsd:anyURI starting with http:// or https://.";
+                 sh:resultPath                 onto:website;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:PatternConstraintComponent;
+                 sh:sourceShape                :WebsiteProperty;
+                 sh:value                      "www.example.org/jobs/job-22"^^xsd:anyURI
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  data:casey-novak;
+                 sh:resultMessage              "Exactly one name, as a string, is required.";
+                 sh:resultPath                 onto:name;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:MaxCountConstraintComponent;
+                 sh:sourceShape                :NameProperty
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  data:job-22;
+                 sh:resultMessage              "A posting needs exactly one employer, and it must be a Company.";
+                 sh:resultPath                 onto:offeredBy;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:MaxCountConstraintComponent;
+                 sh:sourceShape                _:b1
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  data:job-22;
+                 sh:resultMessage              "A posting needs exactly one employer, and it must be a Company.";
+                 sh:resultPath                 onto:offeredBy;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:ClassConstraintComponent;
+                 sh:sourceShape                _:b1;
+                 sh:value                      data:opencloud-learning
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  data:job-22;
+                 sh:resultMessage              "A posting needs exactly one positive decimal salary in EUR.";
+                 sh:resultPath                 onto:salaryEUR;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:DatatypeConstraintComponent;
+                 sh:sourceShape                _:b2;
+                 sh:value                      "2600"
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  data:rust;
+                 sh:resultMessage              "An exact match must be a single ESCO skill IRI.";
+                 sh:resultPath                 skos:exactMatch;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:PatternConstraintComponent;
+                 sh:sourceShape                _:b0;
+                 sh:value                      <http://www.wikidata.org/entity/Q575650>
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  data:kotlin;
+                 sh:resultMessage              "Exactly one name, as a string, is required.";
+                 sh:resultPath                 onto:name;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:MinCountConstraintComponent;
+                 sh:sourceShape                :NameProperty
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  data:job-21;
+                 sh:resultMessage              "A posting needs exactly one work mode: remote, hybrid, or on-site.";
+                 sh:resultPath                 onto:workMode;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:InConstraintComponent;
+                 sh:sourceShape                [] ;
+                 sh:value                      "remote-first"
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  data:job-21;
+                 sh:resultMessage              "A posting needs at least one required skill, and each must be a Skill.";
+                 sh:resultPath                 onto:requiresSkill;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:MinCountConstraintComponent;
+                 sh:sourceShape                [] 
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  data:job-22;
+                 sh:resultMessage              "A posting needs exactly one positive decimal salary in EUR.";
+                 sh:resultPath                 onto:salaryEUR;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:MinExclusiveConstraintComponent;
+                 sh:sourceShape                _:b2;
+                 sh:value                      "2600"
+               ]
+] .

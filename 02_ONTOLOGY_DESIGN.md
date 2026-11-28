@@ -91,7 +91,7 @@ classDiagram
 | `teachesSkill` | `Course` | `Skill` | A skill taught by a course. |
 | `providedBy` | `Course` | `CourseProvider` | The provider of a course. |
 
-The number of links is not currently restricted by OWL cardinalities. Required links and their allowed counts will be addressed by SHACL validation in step 6.
+The number of links is not currently restricted by OWL cardinalities. Required links and their allowed counts are checked by [SHACL validation](06_SHACL_VALIDATION.md).
 
 ## Datatype Properties
 
@@ -156,7 +156,7 @@ The model follows the open-world semantics of RDF/OWL: a missing `hasSkill` link
 
 The Turtle ontology was parsed successfully and checked with the HermiT reasoner, both alone and merged with the data. It contains 7 named classes and 12 domain properties; all named classes are satisfiable, and no logical inconsistency was found. Every class and property has English `rdfs:label` and `rdfs:comment` annotations.
 
-A small example confirmed that the recommendation rule counts only additional qualifying postings. The reasoner also correctly detected three deliberately invalid additions: an object belonging to both `Candidate` and `Skill`, a posting with two different salaries, and a candidate whose `hasSkill` link points to a job posting. The last case is inconsistent because the range of `hasSkill` makes the posting a `Skill`, which is disjoint with `JobPosting`. The required SHACL shapes for checking data completeness and value constraints will be added in step 6.
+A small example confirmed that the recommendation rule counts only additional qualifying postings. The reasoner also correctly detected three deliberately invalid additions: an object belonging to both `Candidate` and `Skill`, a posting with two different salaries, and a candidate whose `hasSkill` link points to a job posting. The last case is inconsistent because the range of `hasSkill` makes the posting a `Skill`, which is disjoint with `JobPosting`. Data completeness and value constraints are checked separately by the [SHACL shapes](06_SHACL_VALIDATION.md).
 
 We searched LOV and reviewed Schema.org, ESCO, and SKOS. We keep our own terms, align them with Schema.org, and link skills to ESCO. The [vocabulary research](03_VOCABULARY_RESEARCH.md) explains why.
 

@@ -1,0 +1,12 @@
+# CQ2: Which skills is the candidate missing for a particular posting?
+PREFIX onto: <https://example.org/it-learning/ontology#>
+PREFIX data: <https://example.org/it-learning/data/>
+
+SELECT ?skillName
+WHERE {
+  VALUES (?cand ?posting) { (data:sam-taylor data:job-11) }
+  ?posting onto:requiresSkill ?skill .
+  ?skill onto:name ?skillName .
+  FILTER NOT EXISTS { ?cand onto:hasSkill ?skill }
+}
+ORDER BY ?skillName

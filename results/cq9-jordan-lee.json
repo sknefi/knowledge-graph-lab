@@ -1,0 +1,38 @@
+{ "head": {
+    "vars": [ "courseName" , "additionalPostings" , "avgSalaryEUR" ]
+  } ,
+  "results": {
+    "bindings": [
+      { 
+        "courseName": { "type": "literal" , "value": "Java Backend Development" } ,
+        "additionalPostings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "2" } ,
+        "avgSalaryEUR": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#decimal" , "value": "2750.0" }
+      } ,
+      { 
+        "courseName": { "type": "literal" , "value": "Python Backend Development" } ,
+        "additionalPostings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "4" } ,
+        "avgSalaryEUR": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#decimal" , "value": "2700.0" }
+      } ,
+      { 
+        "courseName": { "type": "literal" , "value": "Test Automation with Python" } ,
+        "additionalPostings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "3" } ,
+        "avgSalaryEUR": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#decimal" , "value": "2533.0" }
+      } ,
+      { 
+        "courseName": { "type": "literal" , "value": "Frontend Development" } ,
+        "additionalPostings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "3" } ,
+        "avgSalaryEUR": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#decimal" , "value": "2167.0" }
+      } ,
+      { 
+        "courseName": { "type": "literal" , "value": "Business Intelligence Essentials" } ,
+        "additionalPostings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "2" } ,
+        "avgSalaryEUR": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#decimal" , "value": "2100.0" }
+      } ,
+      { 
+        "courseName": { "type": "literal" , "value": "IT Support Essentials" } ,
+        "additionalPostings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "2" } ,
+        "avgSalaryEUR": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#decimal" , "value": "2050.0" }
+      }
+    ]
+  }
+}

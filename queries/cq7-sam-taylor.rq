@@ -1,0 +1,29 @@
+# CQ7: Which course has the lowest price per additional accessible posting?
+PREFIX onto: <https://example.org/it-learning/ontology#>
+PREFIX data: <https://example.org/it-learning/data/>
+
+SELECT ?courseName ?priceEUR ?additionalPostings
+       (?priceEUR / ?additionalPostings AS ?pricePerPostingEUR)
+WHERE {
+  {
+    SELECT ?course (COUNT(DISTINCT ?posting) AS ?additionalPostings)
+    WHERE {
+      VALUES ?cand { data:sam-taylor }
+      ?course a onto:Course .
+      ?posting a onto:JobPosting .
+      FILTER EXISTS {
+        ?posting onto:requiresSkill ?s1 .
+        FILTER NOT EXISTS { ?cand onto:hasSkill ?s1 }
+      }
+      FILTER NOT EXISTS {
+        ?posting onto:requiresSkill ?s2 .
+        FILTER NOT EXISTS { ?cand onto:hasSkill ?s2 }
+        FILTER NOT EXISTS { ?course onto:teachesSkill ?s2 }
+      }
+    }
+    GROUP BY ?course
+  }
+  ?course onto:name ?courseName ;
+          onto:priceEUR ?priceEUR .
+}
+ORDER BY ?pricePerPostingEUR ?courseName

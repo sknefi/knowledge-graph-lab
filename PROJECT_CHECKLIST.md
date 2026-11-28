@@ -56,10 +56,12 @@ Documentation: [SPARQL queries and results](05_SPARQL_QUERIES.md). Queries: [que
 
 ## 6. SHACL Validation
 
-- [ ] Create **3-4 SHACL shapes**.
-- [ ] Include all shapes in the report and explain their meaning.
+- [x] Create **3-4 SHACL shapes**.
+- [x] Include all shapes in the report and explain their meaning.
 
 A single shape may contain several checks, such as a required course name and a non-negative price.
+
+Documentation: [SHACL validation](06_SHACL_VALIDATION.md). Shapes: [shapes.ttl](shapes.ttl). Invalid test records: [data-invalid.ttl](data-invalid.ttl). Reports: [results/](results/).
 
 ## 7. Written Report
 

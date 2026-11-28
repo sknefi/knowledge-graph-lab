@@ -1,0 +1,17 @@
+# CQ1: For which job postings does the candidate already meet all required skills?
+PREFIX onto: <https://example.org/it-learning/ontology#>
+PREFIX data: <https://example.org/it-learning/data/>
+
+SELECT ?postingName ?companyName
+WHERE {
+  VALUES ?cand { data:sam-taylor }
+  ?posting a onto:JobPosting ;
+           onto:name ?postingName ;
+           onto:offeredBy/onto:name ?companyName .
+  # no required skill that the candidate lacks
+  FILTER NOT EXISTS {
+    ?posting onto:requiresSkill ?skill .
+    FILTER NOT EXISTS { ?cand onto:hasSkill ?skill }
+  }
+}
+ORDER BY ?postingName
