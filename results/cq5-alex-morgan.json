@@ -1,28 +1,83 @@
-{ "head": {
-    "vars": [ "postingName" , "companyName" , "salaryEUR" , "workMode" , "skillsGained" ]
-  } ,
+{
+  "head": {
+    "vars": [
+      "postingName",
+      "companyName",
+      "salaryEUR",
+      "workMode",
+      "skillsGained"
+    ]
+  },
   "results": {
     "bindings": [
-      { 
-        "postingName": { "type": "literal" , "value": "API Integration Developer" } ,
-        "companyName": { "type": "literal" , "value": "Northstar Software" } ,
-        "salaryEUR": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#decimal" , "value": "2800.0" } ,
-        "workMode": { "type": "literal" , "value": "remote" } ,
-        "skillsGained": { "type": "literal" , "value": "REST APIs, Python" }
-      } ,
-      { 
-        "postingName": { "type": "literal" , "value": "Data Automation Developer" } ,
-        "companyName": { "type": "literal" , "value": "InsightWorks Tech" } ,
-        "salaryEUR": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#decimal" , "value": "2600.0" } ,
-        "workMode": { "type": "literal" , "value": "remote" } ,
-        "skillsGained": { "type": "literal" , "value": "Python" }
-      } ,
-      { 
-        "postingName": { "type": "literal" , "value": "Python Backend Developer" } ,
-        "companyName": { "type": "literal" , "value": "Northstar Software" } ,
-        "salaryEUR": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#decimal" , "value": "3200.0" } ,
-        "workMode": { "type": "literal" , "value": "remote" } ,
-        "skillsGained": { "type": "literal" , "value": "REST APIs, Python" }
+      {
+        "postingName": {
+          "type": "literal",
+          "value": "API Integration Developer"
+        },
+        "companyName": {
+          "type": "literal",
+          "value": "Northstar Software"
+        },
+        "salaryEUR": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "value": "2800.0"
+        },
+        "workMode": {
+          "type": "literal",
+          "value": "remote"
+        },
+        "skillsGained": {
+          "type": "literal",
+          "value": "REST APIs, Python"
+        }
+      },
+      {
+        "postingName": {
+          "type": "literal",
+          "value": "Data Automation Developer"
+        },
+        "companyName": {
+          "type": "literal",
+          "value": "InsightWorks Tech"
+        },
+        "salaryEUR": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "value": "2600.0"
+        },
+        "workMode": {
+          "type": "literal",
+          "value": "remote"
+        },
+        "skillsGained": {
+          "type": "literal",
+          "value": "Python"
+        }
+      },
+      {
+        "postingName": {
+          "type": "literal",
+          "value": "Python Backend Developer"
+        },
+        "companyName": {
+          "type": "literal",
+          "value": "Northstar Software"
+        },
+        "salaryEUR": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "value": "3200.0"
+        },
+        "workMode": {
+          "type": "literal",
+          "value": "remote"
+        },
+        "skillsGained": {
+          "type": "literal",
+          "value": "REST APIs, Python"
+        }
       }
     ]
   }

@@ -1,13 +1,22 @@
-{ "head": {
-    "vars": [ "skillName" ]
-  } ,
+{
+  "head": {
+    "vars": [
+      "skillName"
+    ]
+  },
   "results": {
     "bindings": [
-      { 
-        "skillName": { "type": "literal" , "value": "CI/CD" }
-      } ,
-      { 
-        "skillName": { "type": "literal" , "value": "Docker" }
+      {
+        "skillName": {
+          "type": "literal",
+          "value": "CI/CD"
+        }
+      },
+      {
+        "skillName": {
+          "type": "literal",
+          "value": "Docker"
+        }
       }
     ]
   }

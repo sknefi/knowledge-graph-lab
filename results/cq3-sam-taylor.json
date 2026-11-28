@@ -1,17 +1,42 @@
-{ "head": {
-    "vars": [ "courseName" , "missingSkillsTaught" , "skills" ]
-  } ,
+{
+  "head": {
+    "vars": [
+      "courseName",
+      "missingSkillsTaught",
+      "skills"
+    ]
+  },
   "results": {
     "bindings": [
-      { 
-        "courseName": { "type": "literal" , "value": "Containers and Delivery Pipelines" } ,
-        "missingSkillsTaught": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "2" } ,
-        "skills": { "type": "literal" , "value": "Docker, CI/CD" }
-      } ,
-      { 
-        "courseName": { "type": "literal" , "value": "Test Automation with Python" } ,
-        "missingSkillsTaught": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "1" } ,
-        "skills": { "type": "literal" , "value": "CI/CD" }
+      {
+        "courseName": {
+          "type": "literal",
+          "value": "Containers and Delivery Pipelines"
+        },
+        "missingSkillsTaught": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "2"
+        },
+        "skills": {
+          "type": "literal",
+          "value": "Docker, CI/CD"
+        }
+      },
+      {
+        "courseName": {
+          "type": "literal",
+          "value": "Test Automation with Python"
+        },
+        "missingSkillsTaught": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1"
+        },
+        "skills": {
+          "type": "literal",
+          "value": "CI/CD"
+        }
       }
     ]
   }

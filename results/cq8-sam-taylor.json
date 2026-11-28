@@ -1,32 +1,92 @@
-{ "head": {
-    "vars": [ "companyName" , "postings" , "avgMissingSkills" ]
-  } ,
+{
+  "head": {
+    "vars": [
+      "companyName",
+      "postings",
+      "avgMissingSkills"
+    ]
+  },
   "results": {
     "bindings": [
-      { 
-        "companyName": { "type": "literal" , "value": "CloudNest Systems" } ,
-        "postings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "4" } ,
-        "avgMissingSkills": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#decimal" , "value": "1.75" }
-      } ,
-      { 
-        "companyName": { "type": "literal" , "value": "Northstar Software" } ,
-        "postings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "4" } ,
-        "avgMissingSkills": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#decimal" , "value": "1.75" }
-      } ,
-      { 
-        "companyName": { "type": "literal" , "value": "InsightWorks Tech" } ,
-        "postings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "4" } ,
-        "avgMissingSkills": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#decimal" , "value": "2.0" }
-      } ,
-      { 
-        "companyName": { "type": "literal" , "value": "QualityBridge Labs" } ,
-        "postings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "4" } ,
-        "avgMissingSkills": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#decimal" , "value": "2.0" }
-      } ,
-      { 
-        "companyName": { "type": "literal" , "value": "BrightWeb Studio" } ,
-        "postings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "4" } ,
-        "avgMissingSkills": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#decimal" , "value": "2.75" }
+      {
+        "companyName": {
+          "type": "literal",
+          "value": "CloudNest Systems"
+        },
+        "postings": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "4"
+        },
+        "avgMissingSkills": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "value": "1.75"
+        }
+      },
+      {
+        "companyName": {
+          "type": "literal",
+          "value": "Northstar Software"
+        },
+        "postings": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "4"
+        },
+        "avgMissingSkills": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "value": "1.75"
+        }
+      },
+      {
+        "companyName": {
+          "type": "literal",
+          "value": "InsightWorks Tech"
+        },
+        "postings": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "4"
+        },
+        "avgMissingSkills": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "value": "2.0"
+        }
+      },
+      {
+        "companyName": {
+          "type": "literal",
+          "value": "QualityBridge Labs"
+        },
+        "postings": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "4"
+        },
+        "avgMissingSkills": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "value": "2.0"
+        }
+      },
+      {
+        "companyName": {
+          "type": "literal",
+          "value": "BrightWeb Studio"
+        },
+        "postings": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "4"
+        },
+        "avgMissingSkills": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "value": "2.75"
+        }
       }
     ]
   }
