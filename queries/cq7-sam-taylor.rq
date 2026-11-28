@@ -23,7 +23,7 @@ WHERE {
     }
     GROUP BY ?course
   }
-  ?course onto:name ?courseName ;
+  ?course onto:name     ?courseName ;
           onto:priceEUR ?priceEUR .
 }
 ORDER BY ?pricePerPostingEUR ?courseName

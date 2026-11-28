@@ -6,11 +6,11 @@ SELECT ?postingName ?companyName ?salaryEUR ?workMode
        (GROUP_CONCAT(?gainedName; separator=", ") AS ?skillsGained)
 WHERE {
   VALUES (?cand ?course) { (data:jordan-lee data:python-backend) }
-  ?posting a onto:JobPosting ;
-           onto:name ?postingName ;
+  ?posting a                        onto:JobPosting ;
+           onto:name                ?postingName ;
            onto:offeredBy/onto:name ?companyName ;
-           onto:salaryEUR ?salaryEUR ;
-           onto:workMode ?workMode .
+           onto:salaryEUR           ?salaryEUR ;
+           onto:workMode            ?workMode .
   FILTER NOT EXISTS {
     ?posting onto:requiresSkill ?s .
     FILTER NOT EXISTS { ?cand onto:hasSkill ?s }

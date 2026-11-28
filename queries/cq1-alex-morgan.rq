@@ -5,8 +5,8 @@ PREFIX data: <https://example.org/it-learning/data/>
 SELECT ?postingName ?companyName
 WHERE {
   VALUES ?cand { data:alex-morgan }
-  ?posting a onto:JobPosting ;
-           onto:name ?postingName ;
+  ?posting a                        onto:JobPosting ;
+           onto:name                ?postingName ;
            onto:offeredBy/onto:name ?companyName .
   # no required skill that the candidate lacks
   FILTER NOT EXISTS {
