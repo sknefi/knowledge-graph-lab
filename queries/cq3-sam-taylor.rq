@@ -1,0 +1,17 @@
+# CQ3: Which courses teach skills the candidate is missing for a selected posting?
+PREFIX onto: <https://example.org/it-learning/ontology#>
+PREFIX data: <https://example.org/it-learning/data/>
+
+SELECT ?courseName
+       (COUNT(?skill) AS ?missingSkillsTaught)
+       (GROUP_CONCAT(?skillName; separator=", ") AS ?skills)
+WHERE {
+  VALUES (?cand ?posting) { (data:sam-taylor data:job-11) }
+  ?posting onto:requiresSkill ?skill .
+  ?skill onto:name ?skillName .
+  FILTER NOT EXISTS { ?cand onto:hasSkill ?skill }
+  ?course onto:teachesSkill ?skill ;
+          onto:name ?courseName .
+}
+GROUP BY ?course ?courseName
+ORDER BY DESC(?missingSkillsTaught) ?courseName

@@ -1,0 +1,50 @@
+# Deliberately invalid records for testing shapes.ttl.
+# Validate together with data.ttl, which defines the skills and organizations referenced here.
+@prefix onto: <https://example.org/it-learning/ontology#> .
+@prefix data: <https://example.org/it-learning/data/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# No required skill; work mode outside the allowed values
+data:job-21
+    a onto:JobPosting ;
+    onto:name "Junior Data Engineer" ;
+    onto:offeredBy data:insightworks-tech ;
+    onto:salaryEUR "2400.0"^^xsd:decimal ;
+    onto:workMode "remote-first" .
+
+# Two employers, one of them only a course provider; salary as a plain string; website without http(s)
+data:job-22
+    a onto:JobPosting ;
+    onto:name "Cloud Trainer" ;
+    onto:offeredBy data:cloudnest-systems, data:opencloud-learning ;
+    onto:requiresSkill data:aws, data:linux ;
+    onto:salaryEUR "2600" ;
+    onto:workMode "hybrid" ;
+    onto:website "www.example.org/jobs/job-22"^^xsd:anyURI .
+
+# Negative price, no duration, a provider that is only a company, a job posting listed as a taught skill
+data:data-engineering-basics
+    a onto:Course ;
+    onto:name "Data Engineering Basics" ;
+    onto:providedBy data:brightweb-studio ;
+    onto:teachesSkill data:python, data:job-20 ;
+    onto:priceEUR "-50.0"^^xsd:decimal .
+
+# Two names and no recorded skills (the latter is only a warning)
+data:casey-novak
+    a onto:Candidate ;
+    onto:name "Casey Novak", "Casey N." .
+
+# No name, an exact match given as text instead of an IRI, and a property that skills may not have
+data:kotlin
+    a onto:Skill ;
+    onto:description "Programming in Kotlin." ;
+    skos:exactMatch "Kotlin" ;
+    onto:priceEUR "10.0"^^xsd:decimal .
+
+# Exact match pointing to Wikidata instead of ESCO
+data:rust
+    a onto:Skill ;
+    onto:name "Rust" ;
+    skos:exactMatch <http://www.wikidata.org/entity/Q575650> .

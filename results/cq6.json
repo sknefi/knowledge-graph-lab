@@ -1,0 +1,88 @@
+{ "head": {
+    "vars": [ "skillName" , "postings" ]
+  } ,
+  "results": {
+    "bindings": [
+      { 
+        "skillName": { "type": "literal" , "value": "Git" } ,
+        "postings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "15" }
+      } ,
+      { 
+        "skillName": { "type": "literal" , "value": "SQL" } ,
+        "postings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "8" }
+      } ,
+      { 
+        "skillName": { "type": "literal" , "value": "Linux" } ,
+        "postings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "5" }
+      } ,
+      { 
+        "skillName": { "type": "literal" , "value": "Python" } ,
+        "postings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "5" }
+      } ,
+      { 
+        "skillName": { "type": "literal" , "value": "REST APIs" } ,
+        "postings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "5" }
+      } ,
+      { 
+        "skillName": { "type": "literal" , "value": "Manual testing" } ,
+        "postings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "4" }
+      } ,
+      { 
+        "skillName": { "type": "literal" , "value": "CSS" } ,
+        "postings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "3" }
+      } ,
+      { 
+        "skillName": { "type": "literal" , "value": "HTML" } ,
+        "postings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "3" }
+      } ,
+      { 
+        "skillName": { "type": "literal" , "value": "AWS" } ,
+        "postings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "2" }
+      } ,
+      { 
+        "skillName": { "type": "literal" , "value": "Docker" } ,
+        "postings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "2" }
+      } ,
+      { 
+        "skillName": { "type": "literal" , "value": "Excel" } ,
+        "postings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "2" }
+      } ,
+      { 
+        "skillName": { "type": "literal" , "value": "JavaScript" } ,
+        "postings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "2" }
+      } ,
+      { 
+        "skillName": { "type": "literal" , "value": "Networking" } ,
+        "postings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "2" }
+      } ,
+      { 
+        "skillName": { "type": "literal" , "value": "Selenium" } ,
+        "postings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "2" }
+      } ,
+      { 
+        "skillName": { "type": "literal" , "value": "CI/CD" } ,
+        "postings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "1" }
+      } ,
+      { 
+        "skillName": { "type": "literal" , "value": "Java" } ,
+        "postings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "1" }
+      } ,
+      { 
+        "skillName": { "type": "literal" , "value": "Power BI" } ,
+        "postings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "1" }
+      } ,
+      { 
+        "skillName": { "type": "literal" , "value": "React" } ,
+        "postings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "1" }
+      } ,
+      { 
+        "skillName": { "type": "literal" , "value": "Security fundamentals" } ,
+        "postings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "1" }
+      } ,
+      { 
+        "skillName": { "type": "literal" , "value": "Terraform" } ,
+        "postings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "1" }
+      }
+    ]
+  }
+}

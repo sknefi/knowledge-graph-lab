@@ -31,7 +31,7 @@ Documentation, diagram, and consistency check: [Ontology design](02_ONTOLOGY_DES
 - [x] Decide which terms to reuse and which to define ourselves.
 - [x] **Justify both choices**: reuse and custom definitions.
 
-Documentation: [Vocabulary research and reuse decisions](03_VOCABULARY_RESEARCH.md). Schema.org, ESCO, and SKOS were reviewed; the local domain definitions are retained with explicit justification.
+Documentation: [Vocabulary research and reuse decisions](03_VOCABULARY_RESEARCH.md). LOV was searched and Schema.org, ESCO, and SKOS were reviewed. Our terms are aligned with Schema.org, and skills are linked to ESCO with SKOS mapping properties.
 
 ## 4. Data and Knowledge Graph
 
@@ -46,18 +46,22 @@ Data: [data.ttl](data.ttl). Description: [Data overview](04_DATA.md).
 
 ## 5. SPARQL Queries and Results
 
-- [ ] Translate the competency questions into **SPARQL queries**.
-- [ ] Execute the queries and obtain answers.
-- [ ] Include more complex or analytical queries.
-- [ ] If the competency questions do not cover these, add **three further analytical queries**, for example using aggregation, grouping, or string operations.
-- [ ] Include **all queries, their descriptions, and explanations of the results** in the report.
+- [x] Translate the competency questions into **SPARQL queries**.
+- [x] Execute the queries and obtain answers.
+- [x] Include more complex or analytical queries.
+- [x] If the competency questions do not cover these, add **three further analytical queries**, for example using aggregation, grouping, or string operations. Not needed: CQ3-CQ9 already use counting, grouping, averages, division, subqueries, and `GROUP_CONCAT`.
+- [x] Include **all queries, their descriptions, and explanations of the results** in the report.
+
+Documentation: [SPARQL queries and results](05_SPARQL_QUERIES.md). Queries: [queries/](queries/). Results: [results/](results/), Fuseki's SPARQL JSON output.
 
 ## 6. SHACL Validation
 
-- [ ] Create **3-4 SHACL shapes**.
-- [ ] Include all shapes in the report and explain their meaning.
+- [x] Create **3-4 SHACL shapes**.
+- [x] Include all shapes in the report and explain their meaning.
 
 A single shape may contain several checks, such as a required course name and a non-negative price.
+
+Documentation: [SHACL validation](06_SHACL_VALIDATION.md). Shapes: [shapes.ttl](shapes.ttl). Invalid test records: [data-invalid.ttl](data-invalid.ttl). Reports: [results/](results/).
 
 ## 7. Written Report
 

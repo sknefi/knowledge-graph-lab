@@ -1,0 +1,12 @@
+{ "head": {
+    "vars": [ "postingName" , "companyName" ]
+  } ,
+  "results": {
+    "bindings": [
+      { 
+        "postingName": { "type": "literal" , "value": "Linux Support Technician" } ,
+        "companyName": { "type": "literal" , "value": "CloudNest Systems" }
+      }
+    ]
+  }
+}

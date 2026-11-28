@@ -1,0 +1,44 @@
+{ "head": {
+    "vars": [ "courseName" , "priceEUR" , "additionalPostings" , "pricePerPostingEUR" ]
+  } ,
+  "results": {
+    "bindings": [
+      { 
+        "courseName": { "type": "literal" , "value": "IT Support Essentials" } ,
+        "priceEUR": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#decimal" , "value": "90.0" } ,
+        "additionalPostings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "2" } ,
+        "pricePerPostingEUR": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#decimal" , "value": "45.0" }
+      } ,
+      { 
+        "courseName": { "type": "literal" , "value": "Python Backend Development" } ,
+        "priceEUR": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#decimal" , "value": "180.0" } ,
+        "additionalPostings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "3" } ,
+        "pricePerPostingEUR": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#decimal" , "value": "60.0" }
+      } ,
+      { 
+        "courseName": { "type": "literal" , "value": "Test Automation with Python" } ,
+        "priceEUR": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#decimal" , "value": "120.0" } ,
+        "additionalPostings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "2" } ,
+        "pricePerPostingEUR": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#decimal" , "value": "60.0" }
+      } ,
+      { 
+        "courseName": { "type": "literal" , "value": "Business Intelligence Essentials" } ,
+        "priceEUR": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#decimal" , "value": "150.0" } ,
+        "additionalPostings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "2" } ,
+        "pricePerPostingEUR": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#decimal" , "value": "75.0" }
+      } ,
+      { 
+        "courseName": { "type": "literal" , "value": "Java Backend Development" } ,
+        "priceEUR": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#decimal" , "value": "200.0" } ,
+        "additionalPostings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "1" } ,
+        "pricePerPostingEUR": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#decimal" , "value": "200.0" }
+      } ,
+      { 
+        "courseName": { "type": "literal" , "value": "Frontend Development" } ,
+        "priceEUR": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#decimal" , "value": "240.0" } ,
+        "additionalPostings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "1" } ,
+        "pricePerPostingEUR": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#decimal" , "value": "240.0" }
+      }
+    ]
+  }
+}

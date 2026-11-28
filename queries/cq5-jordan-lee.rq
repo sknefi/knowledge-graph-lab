@@ -1,0 +1,26 @@
+# CQ5: Which specific additional postings would become accessible to the candidate after taking a selected course?
+PREFIX onto: <https://example.org/it-learning/ontology#>
+PREFIX data: <https://example.org/it-learning/data/>
+
+SELECT ?postingName ?companyName ?salaryEUR ?workMode
+       (GROUP_CONCAT(?gainedName; separator=", ") AS ?skillsGained)
+WHERE {
+  VALUES (?cand ?course) { (data:jordan-lee data:python-backend) }
+  ?posting a onto:JobPosting ;
+           onto:name ?postingName ;
+           onto:offeredBy/onto:name ?companyName ;
+           onto:salaryEUR ?salaryEUR ;
+           onto:workMode ?workMode .
+  FILTER NOT EXISTS {
+    ?posting onto:requiresSkill ?s .
+    FILTER NOT EXISTS { ?cand onto:hasSkill ?s }
+    FILTER NOT EXISTS { ?course onto:teachesSkill ?s }
+  }
+  # the missing skills the course provides; also excludes postings already accessible
+  ?posting onto:requiresSkill ?gained .
+  FILTER NOT EXISTS { ?cand onto:hasSkill ?gained }
+  ?course onto:teachesSkill ?gained .
+  ?gained onto:name ?gainedName .
+}
+GROUP BY ?posting ?postingName ?companyName ?salaryEUR ?workMode
+ORDER BY ?postingName

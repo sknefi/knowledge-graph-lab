@@ -3,38 +3,45 @@
 @prefix onto: <https://example.org/it-learning/ontology#> .
 @prefix data: <https://example.org/it-learning/data/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
 # Skills
 
 data:python
     a onto:Skill ;
     onto:name "Python" ;
-    onto:description "Programming in Python." .
+    onto:description "Programming in Python." ;
+    skos:exactMatch <http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d> .
 
 data:javascript
     a onto:Skill ;
     onto:name "JavaScript" ;
-    onto:description "Programming in JavaScript." .
+    onto:description "Programming in JavaScript." ;
+    skos:exactMatch <http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7> .
 
 data:html
     a onto:Skill ;
     onto:name "HTML" ;
-    onto:description "Creating structured web page content." .
+    onto:description "Creating structured web page content." ;
+    skos:broadMatch <http://data.europa.eu/esco/skill/0af062de-eb43-41e9-9b96-249e2cd22d26> .
 
 data:css
     a onto:Skill ;
     onto:name "CSS" ;
-    onto:description "Styling web pages." .
+    onto:description "Styling web pages." ;
+    skos:exactMatch <http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777> .
 
 data:sql
     a onto:Skill ;
     onto:name "SQL" ;
-    onto:description "Querying and working with relational databases." .
+    onto:description "Querying and working with relational databases." ;
+    skos:exactMatch <http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742> .
 
 data:git
     a onto:Skill ;
     onto:name "Git" ;
-    onto:description "Managing source code with Git." .
+    onto:description "Managing source code with Git." ;
+    skos:broadMatch <http://data.europa.eu/esco/skill/9d2e926f-53d9-41f5-98f3-19dfaa687f3f> .
 
 data:linux
     a onto:Skill ;
@@ -69,7 +76,8 @@ data:manual-testing
 data:selenium
     a onto:Skill ;
     onto:name "Selenium" ;
-    onto:description "Automating browser tests with Selenium." .
+    onto:description "Automating browser tests with Selenium." ;
+    skos:broadMatch <http://data.europa.eu/esco/skill/7557f0f4-b8bc-4ac0-b91e-222ab1ba744f> .
 
 data:ci-cd
     a onto:Skill ;
@@ -89,12 +97,14 @@ data:power-bi
 data:excel
     a onto:Skill ;
     onto:name "Excel" ;
-    onto:description "Working with spreadsheets and analysing data in Excel." .
+    onto:description "Working with spreadsheets and analysing data in Excel." ;
+    skos:broadMatch <http://data.europa.eu/esco/skill/1973c966-f236-40c9-b2d4-5d71a89019be> .
 
 data:java
     a onto:Skill ;
     onto:name "Java" ;
-    onto:description "Programming in Java." .
+    onto:description "Programming in Java." ;
+    skos:exactMatch <http://data.europa.eu/esco/skill/19a8293b-8e95-4de3-983f-77484079c389> .
 
 data:react
     a onto:Skill ;
@@ -178,6 +188,8 @@ data:job-01
     onto:description "Support database-related tasks and maintain version-controlled changes." ;
     onto:offeredBy data:northstar-software ;
     onto:requiresSkill data:sql, data:git ;
+    onto:salaryEUR "1600.0"^^xsd:decimal ;
+    onto:workMode "hybrid" ;
     onto:website "https://example.org/jobs/job-01"^^xsd:anyURI .
 
 data:job-02
@@ -186,6 +198,8 @@ data:job-02
     onto:description "Develop backend services and database-backed REST APIs." ;
     onto:offeredBy data:northstar-software ;
     onto:requiresSkill data:python, data:sql, data:git, data:rest-api ;
+    onto:salaryEUR "3200.0"^^xsd:decimal ;
+    onto:workMode "remote" ;
     onto:website "https://example.org/jobs/job-02"^^xsd:anyURI .
 
 data:job-03
@@ -194,6 +208,8 @@ data:job-03
     onto:description "Develop Java services connected to relational databases." ;
     onto:offeredBy data:northstar-software ;
     onto:requiresSkill data:java, data:sql, data:git, data:rest-api ;
+    onto:salaryEUR "3300.0"^^xsd:decimal ;
+    onto:workMode "on-site" ;
     onto:website "https://example.org/jobs/job-03"^^xsd:anyURI .
 
 data:job-04
@@ -202,6 +218,8 @@ data:job-04
     onto:description "Implement integrations between software services." ;
     onto:offeredBy data:northstar-software ;
     onto:requiresSkill data:python, data:git, data:rest-api ;
+    onto:salaryEUR "2800.0"^^xsd:decimal ;
+    onto:workMode "remote" ;
     onto:website "https://example.org/jobs/job-04"^^xsd:anyURI .
 
 data:job-05
@@ -210,6 +228,8 @@ data:job-05
     onto:description "Create and maintain website content and styling." ;
     onto:offeredBy data:brightweb-studio ;
     onto:requiresSkill data:html, data:css, data:git ;
+    onto:salaryEUR "1700.0"^^xsd:decimal ;
+    onto:workMode "hybrid" ;
     onto:website "https://example.org/jobs/job-05"^^xsd:anyURI .
 
 data:job-06
@@ -218,6 +238,8 @@ data:job-06
     onto:description "Build web interfaces using JavaScript and React." ;
     onto:offeredBy data:brightweb-studio ;
     onto:requiresSkill data:html, data:css, data:javascript, data:react, data:git ;
+    onto:salaryEUR "2900.0"^^xsd:decimal ;
+    onto:workMode "remote" ;
     onto:website "https://example.org/jobs/job-06"^^xsd:anyURI .
 
 data:job-07
@@ -226,6 +248,8 @@ data:job-07
     onto:description "Connect JavaScript applications to REST APIs." ;
     onto:offeredBy data:brightweb-studio ;
     onto:requiresSkill data:javascript, data:git, data:rest-api ;
+    onto:salaryEUR "2600.0"^^xsd:decimal ;
+    onto:workMode "hybrid" ;
     onto:website "https://example.org/jobs/job-07"^^xsd:anyURI .
 
 data:job-08
@@ -234,6 +258,8 @@ data:job-08
     onto:description "Test website behaviour and report issues in web interfaces." ;
     onto:offeredBy data:brightweb-studio ;
     onto:requiresSkill data:html, data:css, data:manual-testing, data:git ;
+    onto:salaryEUR "1900.0"^^xsd:decimal ;
+    onto:workMode "on-site" ;
     onto:website "https://example.org/jobs/job-08"^^xsd:anyURI .
 
 data:job-09
@@ -242,6 +268,8 @@ data:job-09
     onto:description "Support Linux environments and maintain configuration changes." ;
     onto:offeredBy data:cloudnest-systems ;
     onto:requiresSkill data:linux, data:git ;
+    onto:salaryEUR "1800.0"^^xsd:decimal ;
+    onto:workMode "on-site" ;
     onto:website "https://example.org/jobs/job-09"^^xsd:anyURI .
 
 data:job-10
@@ -250,6 +278,8 @@ data:job-10
     onto:description "Support cloud environments and troubleshoot network configuration." ;
     onto:offeredBy data:cloudnest-systems ;
     onto:requiresSkill data:linux, data:networking, data:aws ;
+    onto:salaryEUR "2400.0"^^xsd:decimal ;
+    onto:workMode "hybrid" ;
     onto:website "https://example.org/jobs/job-10"^^xsd:anyURI .
 
 data:job-11
@@ -258,6 +288,8 @@ data:job-11
     onto:description "Maintain containers and software delivery pipelines." ;
     onto:offeredBy data:cloudnest-systems ;
     onto:requiresSkill data:linux, data:git, data:docker, data:ci-cd ;
+    onto:salaryEUR "2700.0"^^xsd:decimal ;
+    onto:workMode "hybrid" ;
     onto:website "https://example.org/jobs/job-11"^^xsd:anyURI .
 
 data:job-12
@@ -266,6 +298,8 @@ data:job-12
     onto:description "Manage cloud infrastructure using containers and infrastructure as code." ;
     onto:offeredBy data:cloudnest-systems ;
     onto:requiresSkill data:linux, data:docker, data:terraform, data:aws ;
+    onto:salaryEUR "3600.0"^^xsd:decimal ;
+    onto:workMode "remote" ;
     onto:website "https://example.org/jobs/job-12"^^xsd:anyURI .
 
 data:job-13
@@ -274,6 +308,8 @@ data:job-13
     onto:description "Execute manual tests and inspect database results." ;
     onto:offeredBy data:qualitybridge-labs ;
     onto:requiresSkill data:manual-testing, data:sql, data:git ;
+    onto:salaryEUR "1800.0"^^xsd:decimal ;
+    onto:workMode "on-site" ;
     onto:website "https://example.org/jobs/job-13"^^xsd:anyURI .
 
 data:job-14
@@ -282,6 +318,8 @@ data:job-14
     onto:description "Extend manual testing practice with automated browser tests." ;
     onto:offeredBy data:qualitybridge-labs ;
     onto:requiresSkill data:manual-testing, data:python, data:selenium, data:git ;
+    onto:salaryEUR "2700.0"^^xsd:decimal ;
+    onto:workMode "hybrid" ;
     onto:website "https://example.org/jobs/job-14"^^xsd:anyURI .
 
 data:job-15
@@ -290,6 +328,8 @@ data:job-15
     onto:description "Test API responses and verify database behaviour." ;
     onto:offeredBy data:qualitybridge-labs ;
     onto:requiresSkill data:manual-testing, data:sql, data:git, data:rest-api ;
+    onto:salaryEUR "2200.0"^^xsd:decimal ;
+    onto:workMode "remote" ;
     onto:website "https://example.org/jobs/job-15"^^xsd:anyURI .
 
 data:job-16
@@ -298,6 +338,8 @@ data:job-16
     onto:description "Maintain Python-based browser automation." ;
     onto:offeredBy data:qualitybridge-labs ;
     onto:requiresSkill data:python, data:selenium, data:git ;
+    onto:salaryEUR "2300.0"^^xsd:decimal ;
+    onto:workMode "remote" ;
     onto:website "https://example.org/jobs/job-16"^^xsd:anyURI .
 
 data:job-17
@@ -306,6 +348,8 @@ data:job-17
     onto:description "Prepare spreadsheet reports from relational data." ;
     onto:offeredBy data:insightworks-tech ;
     onto:requiresSkill data:sql, data:excel ;
+    onto:salaryEUR "1700.0"^^xsd:decimal ;
+    onto:workMode "on-site" ;
     onto:website "https://example.org/jobs/job-17"^^xsd:anyURI .
 
 data:job-18
@@ -314,6 +358,8 @@ data:job-18
     onto:description "Build reports and dashboards for business users." ;
     onto:offeredBy data:insightworks-tech ;
     onto:requiresSkill data:sql, data:excel, data:power-bi ;
+    onto:salaryEUR "2500.0"^^xsd:decimal ;
+    onto:workMode "hybrid" ;
     onto:website "https://example.org/jobs/job-18"^^xsd:anyURI .
 
 data:job-19
@@ -322,6 +368,8 @@ data:job-19
     onto:description "Apply basic security practices in a networked Linux environment." ;
     onto:offeredBy data:insightworks-tech ;
     onto:requiresSkill data:linux, data:networking, data:security-fundamentals ;
+    onto:salaryEUR "2300.0"^^xsd:decimal ;
+    onto:workMode "on-site" ;
     onto:website "https://example.org/jobs/job-19"^^xsd:anyURI .
 
 data:job-20
@@ -330,6 +378,8 @@ data:job-20
     onto:description "Automate data processing and database-related tasks." ;
     onto:offeredBy data:insightworks-tech ;
     onto:requiresSkill data:python, data:sql, data:git ;
+    onto:salaryEUR "2600.0"^^xsd:decimal ;
+    onto:workMode "remote" ;
     onto:website "https://example.org/jobs/job-20"^^xsd:anyURI .
 
 # Courses: prices in EUR, durations in hours

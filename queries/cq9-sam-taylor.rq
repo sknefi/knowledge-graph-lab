@@ -1,0 +1,24 @@
+# CQ9: Which course makes accessible the additional postings with the highest average salary?
+PREFIX onto: <https://example.org/it-learning/ontology#>
+PREFIX data: <https://example.org/it-learning/data/>
+
+SELECT ?courseName (COUNT(?posting) AS ?additionalPostings)
+       (ROUND(AVG(?salaryEUR)) AS ?avgSalaryEUR)
+WHERE {
+  VALUES ?cand { data:sam-taylor }
+  ?course a onto:Course ;
+          onto:name ?courseName .
+  ?posting a onto:JobPosting ;
+           onto:salaryEUR ?salaryEUR .
+  FILTER EXISTS {
+    ?posting onto:requiresSkill ?s1 .
+    FILTER NOT EXISTS { ?cand onto:hasSkill ?s1 }
+  }
+  FILTER NOT EXISTS {
+    ?posting onto:requiresSkill ?s2 .
+    FILTER NOT EXISTS { ?cand onto:hasSkill ?s2 }
+    FILTER NOT EXISTS { ?course onto:teachesSkill ?s2 }
+  }
+}
+GROUP BY ?course ?courseName
+ORDER BY DESC(?avgSalaryEUR) ?courseName

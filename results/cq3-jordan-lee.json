@@ -1,0 +1,18 @@
+{ "head": {
+    "vars": [ "courseName" , "missingSkillsTaught" , "skills" ]
+  } ,
+  "results": {
+    "bindings": [
+      { 
+        "courseName": { "type": "literal" , "value": "Test Automation with Python" } ,
+        "missingSkillsTaught": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "2" } ,
+        "skills": { "type": "literal" , "value": "Python, Selenium" }
+      } ,
+      { 
+        "courseName": { "type": "literal" , "value": "Python Backend Development" } ,
+        "missingSkillsTaught": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "1" } ,
+        "skills": { "type": "literal" , "value": "Python" }
+      }
+    ]
+  }
+}

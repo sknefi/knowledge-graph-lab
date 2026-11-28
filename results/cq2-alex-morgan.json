@@ -1,0 +1,14 @@
+{ "head": {
+    "vars": [ "skillName" ]
+  } ,
+  "results": {
+    "bindings": [
+      { 
+        "skillName": { "type": "literal" , "value": "Python" }
+      } ,
+      { 
+        "skillName": { "type": "literal" , "value": "REST APIs" }
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{ "head": {
+    "vars": [ "courseName" , "additionalPostings" ]
+  } ,
+  "results": {
+    "bindings": [
+      { 
+        "courseName": { "type": "literal" , "value": "Business Intelligence Essentials" } ,
+        "additionalPostings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "4" }
+      } ,
+      { 
+        "courseName": { "type": "literal" , "value": "Frontend Development" } ,
+        "additionalPostings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "2" }
+      } ,
+      { 
+        "courseName": { "type": "literal" , "value": "Cloud Foundations" } ,
+        "additionalPostings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "1" }
+      } ,
+      { 
+        "courseName": { "type": "literal" , "value": "Containers and Delivery Pipelines" } ,
+        "additionalPostings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "1" }
+      } ,
+      { 
+        "courseName": { "type": "literal" , "value": "IT Support Essentials" } ,
+        "additionalPostings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "1" }
+      } ,
+      { 
+        "courseName": { "type": "literal" , "value": "Java Backend Development" } ,
+        "additionalPostings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "1" }
+      } ,
+      { 
+        "courseName": { "type": "literal" , "value": "Python Backend Development" } ,
+        "additionalPostings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "1" }
+      } ,
+      { 
+        "courseName": { "type": "literal" , "value": "Test Automation with Python" } ,
+        "additionalPostings": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "1" }
+      }
+    ]
+  }
+}

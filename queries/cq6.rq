@@ -1,0 +1,11 @@
+# CQ6: Which skills are required by the largest number of job postings?
+PREFIX onto: <https://example.org/it-learning/ontology#>
+PREFIX data: <https://example.org/it-learning/data/>
+
+SELECT ?skillName (COUNT(DISTINCT ?posting) AS ?postings)
+WHERE {
+  ?posting onto:requiresSkill ?skill .
+  ?skill onto:name ?skillName .
+}
+GROUP BY ?skill ?skillName
+ORDER BY DESC(?postings) ?skillName

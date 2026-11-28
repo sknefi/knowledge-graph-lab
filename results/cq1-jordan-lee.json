@@ -1,0 +1,16 @@
+{ "head": {
+    "vars": [ "postingName" , "companyName" ]
+  } ,
+  "results": {
+    "bindings": [
+      { 
+        "postingName": { "type": "literal" , "value": "Manual Software Tester" } ,
+        "companyName": { "type": "literal" , "value": "QualityBridge Labs" }
+      } ,
+      { 
+        "postingName": { "type": "literal" , "value": "SQL Support Assistant" } ,
+        "companyName": { "type": "literal" , "value": "Northstar Software" }
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+# CQ8: On average, how many required skills is the candidate missing for postings from each company?
+PREFIX onto: <https://example.org/it-learning/ontology#>
+PREFIX data: <https://example.org/it-learning/data/>
+
+SELECT ?companyName (COUNT(?posting) AS ?postings)
+       (ROUND(AVG(?missingSkills) * 100) / 100 AS ?avgMissingSkills)
+WHERE {
+  {
+    SELECT ?posting (COUNT(?skill) AS ?missingSkills)
+    WHERE {
+      VALUES ?cand { data:alex-morgan }
+      ?posting a onto:JobPosting .
+      # OPTIONAL keeps postings with zero missing skills (count 0)
+      OPTIONAL {
+        ?posting onto:requiresSkill ?skill .
+        FILTER NOT EXISTS { ?cand onto:hasSkill ?skill }
+      }
+    }
+    GROUP BY ?posting
+  }
+  ?posting onto:offeredBy ?company .
+  ?company onto:name ?companyName .
+}
+GROUP BY ?company ?companyName
+ORDER BY ?avgMissingSkills ?companyName
