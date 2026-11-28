@@ -150,7 +150,7 @@ The model follows the open-world semantics of RDF/OWL: a missing `hasSkill` link
 - Courses are evaluated independently without changing the stored candidate profile. Skills are added hypothetically when calculating a recommendation.
 - The main ranking uses the number of additional postings, without incorporating price, duration, or salary. If several courses share the highest count, all of them answer the main question.
 - Count distinct job postings, rather than their skills or paths through the graph.
-- This step defines the schema. The dataset is described in [Data overview](04_DATA.md); the final SPARQL queries will be prepared in step 5.
+- This step defines the schema. The dataset is described in [Data overview](04_DATA.md), and the SPARQL queries in [SPARQL queries and results](05_SPARQL_QUERIES.md).
 
 ## Validation and Next Steps
 
