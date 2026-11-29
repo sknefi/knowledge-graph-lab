@@ -1,0 +1,538 @@
+% Compile this file from the project root. It reads the unchanged queries/ files and ontology-diagram.png.
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=19mm,headheight=13pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype,graphicx,xcolor,booktabs,array,tabularx,listings,enumitem,fancyhdr,pdflscape}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{173047}
+\definecolor{shade}{HTML}{F3F6F8}
+\definecolor{comment}{HTML}{4F6978}
+\definecolor{queryKeyword}{HTML}{174DA0}
+\definecolor{queryFunction}{HTML}{6D28A8}
+\definecolor{queryVariable}{HTML}{A34100}
+\definecolor{queryName}{HTML}{00666B}
+\definecolor{queryString}{HTML}{24713E}
+\definecolor{queryComment}{HTML}{596770}
+\hypersetup{pdftitle={A Knowledge Graph of IT Jobs, Skills, and Courses},pdfauthor={Ondrej Zetek and Filip Karika}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}IT Jobs, Skills, and Courses}\fancyhead[R]{\small Graph Data}\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\emergencystretch=3em
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlist[itemize]{nosep,leftmargin=15pt,topsep=3pt}
+% SPARQL token groups for the unchanged query files included below.
+\lstdefinelanguage{ProjectSPARQL}{
+  sensitive=true,
+  alsoletter={?:-},
+  morekeywords=[1]{PREFIX,SELECT,DISTINCT,WHERE,VALUES,FILTER,NOT,EXISTS,OPTIONAL,GROUP,BY,ORDER,AS,DESC,ASC,LIMIT,UNION,BIND,HAVING,a},
+  morekeywords=[2]{COUNT,AVG,ROUND,GROUP_CONCAT,SUM,MIN,MAX,STR,COALESCE},
+  morekeywords=[3]{?additionalPostings,?avgMissingSkills,?avgSalaryEUR,?cand,?company,?companyName,?course,?courseName,?gained,?gainedName,?missingSkills,?missingSkillsTaught,?posting,?postingName,?postings,?priceEUR,?pricePerPostingEUR,?s,?s1,?s2,?salaryEUR,?skill,?skillName,?skills,?skillsGained,?workMode},
+  morekeywords=[4]{data:,data:alex-morgan,data:business-intelligence,data:job-02,data:job-11,data:job-14,data:jordan-lee,data:python-backend,data:sam-taylor,onto:,onto:Course,onto:JobPosting,onto:hasSkill,onto:name,onto:offeredBy,onto:priceEUR,onto:requiresSkill,onto:salaryEUR,onto:teachesSkill,onto:workMode},
+  morecomment=[l]{\#},
+  morestring=[b]",
+  morestring=[s]{<}{>}
+}
+\lstdefinestyle{query}{
+  language=ProjectSPARQL,
+  basicstyle=\ttfamily\fontsize{9}{10.4}\selectfont,
+  backgroundcolor=\color{shade},
+  keywordstyle=[1]\color{queryKeyword}\bfseries,
+  keywordstyle=[2]\color{queryFunction},
+  keywordstyle=[3]\color{queryVariable},
+  keywordstyle=[4]\color{queryName},
+  stringstyle=\color{queryString},
+  commentstyle=\color{queryComment},
+  showstringspaces=false,columns=fullflexible,keepspaces=true,
+  breaklines=true,breakatwhitespace=true,
+  frame=single,rulecolor=\color{shade},framerule=0pt,
+  xleftmargin=5pt,xrightmargin=5pt,framesep=5pt,
+  aboveskip=7pt,belowskip=7pt,tabsize=2
+}
+\newcommand{\cqheading}[2]{\subsection{CQ#1: #2}}
+\newcommand{\resultlabel}{\par\textbf{Results}\par}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} A Knowledge Graph of IT Jobs,\\[3pt] Skills, and Courses}\\[8pt]
+Graph Data, semester project\\[3pt]
+Ond\v{r}ej Zetek and Filip Karika \quad | \quad December 2026
+\end{center}
+This report explains a knowledge graph that helps a person entering IT or changing specialization choose a course. The accompanying project contains \texttt{ontology.ttl}, \texttt{data.ttl}, SPARQL queries in \texttt{queries/}, their JSON results in \texttt{results/}, \texttt{shapes.ttl}, and deliberately invalid test data in \texttt{data-invalid.ttl}.
+
+\section{Domain and purpose}
+The graph connects candidates' skills, mandatory requirements of IT job postings, employers, courses, and course providers. It covers development, testing, analytics, systems administration, cloud, and security. Users include students, entry-level candidates, and professionals changing specialization.
+
+\textbf{Main question:} Which single course would allow a candidate to meet the requirements of the largest number of additional postings, given their current skills?
+
+\begin{itemize}
+\item Skills have no proficiency levels; every skill listed for a posting is mandatory.
+\item Each course is evaluated separately against the candidate's original profile. Successful completion is assumed to add all skills taught by that course.
+\item Previously accessible postings are excluded from the course's benefit; each additional posting is counted once.
+\item Price, duration, salary, and work mode support additional comparisons.
+\end{itemize}
+``Accessible'' means that the recorded skill requirements are met. It does not guarantee employment. A missing skill link is treated as an uncovered requirement for these calculations.
+
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.055\linewidth}>{\raggedright\arraybackslash}p{0.88\linewidth}@{}}
+\toprule
+\textbf{ID} & \textbf{Competency question} \\ \midrule
+CQ1 & For which job postings does the candidate already meet all required skills? \\
+CQ2 & Which skills is the candidate missing for a particular posting? \\
+CQ3 & Which courses teach skills the candidate is missing for a selected posting? \\
+CQ4 & Which course would allow the candidate to meet the requirements of the largest number of additional postings? \textbf{(main question)} \\
+CQ5 & Which specific additional postings would become accessible to the candidate after taking a selected course? \\
+CQ6 & Which skills are required by the largest number of job postings? \\
+CQ7 & Which course has the lowest price per additional accessible posting? \\
+CQ8 & On average, how many required skills is the candidate missing for postings from each company? \\
+CQ9 & Which course makes accessible the additional postings with the highest average salary? \\
+\bottomrule
+\end{tabular}
+}
+
+
+\clearpage
+\section{Ontology}
+\texttt{ontology.ttl} contains 123 triples and defines \textbf{7 named classes and 12 domain properties}: 5 object and 7 datatype properties. Every named class and domain property has an English \texttt{rdfs:label} and \texttt{rdfs:comment}. Domains and ranges describe the intended connections and value types.
+
+\begin{itemize}
+\item \texttt{Company} and \texttt{CourseProvider} are subclasses of \texttt{Organization}. One organization may have both roles.
+\item \texttt{Candidate}, \texttt{Skill}, \texttt{JobPosting}, \texttt{Course}, and \texttt{Organization} are mutually disjoint.
+\item \texttt{website} has a union domain: Organization, Course, or JobPosting. Three separate domain declarations would instead express their intersection.
+\item \texttt{salaryEUR} is functional: a posting cannot have two different salary values. The requirement for exactly one employer is checked with SHACL; \texttt{offeredBy} is not functional.
+\end{itemize}
+In Prot\'{e}g\'{e}, the HermiT reasoner found the ontology consistent both alone and with the data, with all classes satisfiable, as recorded in the project documentation.
+
+The diagram on the following page lists each class's datatype attributes and the object properties between classes. Organization attributes inherited by Company and CourseProvider are also shown. Attributes describe the available vocabulary; mandatory values and allowed counts are specified separately by SHACL.
+
+\textbf{Namespaces.} The prefix \texttt{onto:} denotes \url{https://example.org/it-learning/ontology\#}; \texttt{data:} denotes \url{https://example.org/it-learning/data/}. These are identifiers for this academic model. Data names and descriptions are \texttt{xsd:string} literals; ontology labels and comments are tagged \texttt{@en}.
+
+\textbf{Units and meanings.} Prices use EUR, durations use hours, and salaries use gross EUR per month. A zero price means a free course. Work modes are \texttt{remote}, \texttt{hybrid}, and \texttt{on-site}. A job posting represents a particular advertisement, rather than a general occupation.
+
+\textbf{OWL and query assumptions.} RDF/OWL uses the open-world assumption: an absent skill link does not prove that a person lacks that skill. Our recommendation queries explicitly compare the complete recorded profiles with the mandatory requirements in this dataset. The hypothetical skills gained from a course do not change the stored profile.
+
+\begin{landscape}
+\thispagestyle{plain}
+\begin{center}
+\includegraphics[width=0.96\linewidth,height=0.89\textheight,keepaspectratio]{ontology-diagram.png}
+\end{center}
+\end{landscape}
+
+\section{Existing vocabularies}
+We searched Linked Open Vocabularies (LOV) for skills, job postings, courses, essential skills, teaching, and vacancies. Schema.org and ESCO were the most relevant sources. Other results, such as TEACH and Core-o, did not add concepts needed by our questions.
+
+\textbf{Schema.org alignment.} Five local classes are linked with \texttt{rdfs:subClassOf}, and ten properties with \texttt{rdfs:subPropertyOf}. Examples include JobPosting to \texttt{schema:JobPosting}, requiresSkill and hasSkill to \texttt{schema:skills}, offeredBy to \texttt{schema:hiringOrganization}, and providedBy to \texttt{schema:provider}. With RDFS inference, the data exposes 20 Schema.org job postings and 76 \texttt{schema:skills} statements.
+
+\textbf{ESCO links through SKOS.} Five skills (Python, SQL, JavaScript, CSS, and Java) have \texttt{skos:exactMatch} links. Four others (Git, Selenium, HTML, and Excel) use \texttt{skos:broadMatch} links to broader ESCO skills. These links support reuse without merging identities through \texttt{owl:sameAs}.
+
+\textbf{Why keep local terms?} Separate hasSkill and requiresSkill properties make the distinction between a person's skills and a posting's requirements explicit. Our priceEUR property avoids extra Offer nodes when every price uses EUR. Numeric durationHours supports arithmetic without parsing an ISO 8601 duration. The local salaryEUR definition fixes both currency and period. We retain local skill identifiers where the documented ESCO search did not establish a suitable match; ESCO occupation profiles are also distinct from individual job advertisements.
+
+Sources consulted in the project's vocabulary research: \href{https://lov.linkeddata.es/}{LOV}, \href{https://schema.org/}{Schema.org}, \href{https://esco.ec.europa.eu/en/use-esco}{ESCO}, and the \href{https://www.w3.org/TR/skos-primer/}{W3C SKOS Primer}. Detailed search results and mappings are recorded in \texttt{03\_VOCABULARY\_RESEARCH.md}.
+
+\section{Data}
+\texttt{data.ttl} has \textbf{407 triples describing 58 objects}: 3 candidates, 20 skills, 20 postings, 8 courses, and 7 organizations. These organizations comprise 5 companies and 3 providers; QualityBridge Labs has both roles. The data uses every local class and property.
+
+We generated the data with LLM assistance from the ontology and agreed rules, then checked it. All people, organizations, postings, courses, prices, salaries, and web addresses are fictional. The ESCO identifiers are real external identifiers.
+
+Each posting has one employer, a gross monthly salary of 1,600--3,600 EUR, and one work mode. Each course has one provider, a price of 0--240 EUR, and a duration. Shared skill identifiers connect profiles, requirements, and courses. Edge cases include a free course, courses with no benefit for some candidates, and postings no single course can unlock.
+
+\clearpage
+\section{SPARQL queries and results}
+There are 25 query files: one per candidate for CQ1--CQ5 and CQ7--CQ9, plus one global query for CQ6. Each subsection below includes the full query for Alex Morgan, or the global query, and all corresponding results. Other candidates' versions differ only in the \texttt{VALUES} inputs. The leading question comment is omitted from the printed code because it is already stated in the heading.
+
+Queries were executed in Apache Jena/Fuseki. All 25 saved JSON results were also checked against fresh Jena executions on 29 November 2026 and independently checked against the matching and aggregation rules. These queries do not require inference.
+
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.29\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}@{}}
+\toprule
+\textbf{Candidate} & \textbf{Recorded skills} & \textbf{Posting for CQ2--CQ3} & \textbf{Course for CQ5} \\ \midrule
+Alex Morgan & SQL, Git, HTML, CSS & job-02: Python Backend Developer & Python Backend Development \\
+Jordan Lee & Manual testing, SQL, Git & job-14: Test Automation Engineer & Python Backend Development \\
+Sam Taylor & Python, Git, Linux & job-11: DevOps Assistant & Business Intelligence Essentials \\
+\bottomrule
+\end{tabular}
+}
+
+\textbf{Parameter identifiers.} Candidate IRIs are \texttt{data:alex-morgan}, \texttt{data:jordan-lee}, and \texttt{data:sam-taylor}. For CQ5, \texttt{?course} is \texttt{data:python-backend} for Alex and Jordan, and \texttt{data:business-intelligence} for Sam. CQ2 and CQ3 use the posting identifiers in the table.
+
+\textbf{Reading the results.} A posting qualifies when no required skill is uncovered. A course's benefit includes only postings that do not qualify before it and do qualify after it. Rankings retain all results and ties. CQ4, CQ7, and CQ9 use comparison tables: a dash means that a course produced no result for that candidate because it unlocked no additional posting (CQ7 and CQ9). Course rows are alphabetical for comparison; the best value in each candidate column is bold. The submitted queries retain their original ranking order.
+
+CQ3 and CQ5 use \texttt{GROUP\_CONCAT}; the order of skill names inside a cell is not defined. Analytical operations include grouping, counting, division, averages, subqueries, and string aggregation, so separate additional analytical queries are unnecessary.
+
+{\small\textbf{Syntax colors:}
+\textcolor{queryKeyword}{keywords},
+\textcolor{queryFunction}{functions},
+\textcolor{queryVariable}{variables},
+\textcolor{queryName}{prefixed names},
+\textcolor{queryString}{IRIs and strings},
+\textcolor{queryComment}{comments}.}
+
+\clearpage
+\cqheading{1}{Already accessible postings}
+
+\textbf{Question.} For which job postings does the candidate already meet all required skills?
+
+Find postings for which the candidate already has every mandatory skill. The double FILTER NOT EXISTS excludes any posting with an uncovered requirement.
+
+
+\textbf{Query.} \texttt{queries/cq1-alex-morgan.rq}
+
+\lstinputlisting[style=query,firstline=2]{queries/cq1-alex-morgan.rq}
+\resultlabel
+
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.43\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}@{}}
+\toprule
+\textbf{Candidate} & \textbf{Posting} & \textbf{Company} \\ \midrule
+Alex Morgan & SQL Support Assistant & Northstar Software \\
+ & Web Content Developer & BrightWeb Studio \\
+Jordan Lee & Manual Software Tester & QualityBridge Labs \\
+ & SQL Support Assistant & Northstar Software \\
+Sam Taylor & Linux Support Technician & CloudNest Systems \\
+\bottomrule
+\end{tabular}
+}
+
+
+Alex and Jordan each already meet the requirements of two postings; Sam meets those of one. These postings must not be counted again when measuring a course's benefit.
+
+\clearpage
+\cqheading{2}{Missing skills for a selected posting}
+
+\textbf{Question.} Which skills is the candidate missing for a particular posting?
+
+For the candidate and posting selected in VALUES, return every required skill absent from the recorded profile. Each candidate uses the posting listed in the input table.
+
+
+\textbf{Query.} \texttt{queries/cq2-alex-morgan.rq}
+
+\lstinputlisting[style=query,firstline=2]{queries/cq2-alex-morgan.rq}
+\resultlabel
+
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.72\linewidth}@{}}
+\toprule
+\textbf{Candidate} & \textbf{Missing skills} \\ \midrule
+Alex Morgan & Python, REST APIs \\
+Jordan Lee & Python, Selenium \\
+Sam Taylor & CI/CD, Docker \\
+\bottomrule
+\end{tabular}
+}
+
+
+Every selected posting has a gap of two skills. The gaps differ by profile: Python and REST APIs for Alex, Python and Selenium for Jordan, and CI/CD and Docker for Sam.
+
+\clearpage
+\cqheading{3}{Courses that cover missing skills}
+
+\textbf{Question.} Which courses teach skills the candidate is missing for a selected posting?
+
+Find courses teaching at least one skill returned by CQ2 and count the missing skills they cover. Matching one skill is sufficient to appear; it does not always make the selected posting accessible.
+
+
+\textbf{Query.} \texttt{queries/cq3-alex-morgan.rq}
+
+\lstinputlisting[style=query,firstline=2]{queries/cq3-alex-morgan.rq}
+\resultlabel
+
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.37\linewidth}>{\raggedright\arraybackslash}p{0.065\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}@{}}
+\toprule
+\textbf{Candidate} & \textbf{Course} & \textbf{Count} & \textbf{Skills covered} \\ \midrule
+Alex Morgan & Python Backend Development & 2 & REST APIs, Python \\
+ & Java Backend Development & 1 & REST APIs \\
+ & Test Automation with Python & 1 & Python \\
+Jordan Lee & Test Automation with Python & 2 & Python, Selenium \\
+ & Python Backend Development & 1 & Python \\
+Sam Taylor & Containers and Delivery Pipelines & 2 & Docker, CI/CD \\
+ & Test Automation with Python & 1 & CI/CD \\
+\bottomrule
+\end{tabular}
+}
+
+
+Each candidate has one course covering both missing skills: Python Backend Development for Alex, Test Automation with Python for Jordan, and Containers and Delivery Pipelines for Sam. Other listed courses leave one gap.
+
+\clearpage
+\cqheading{4}{Course with the largest benefit}
+
+\textbf{Question.} Which course would allow the candidate to meet the requirements of the largest number of additional postings?
+
+Evaluate each course separately and count newly accessible postings. The first filter excludes postings already accessible; the second checks that the course covers every remaining gap. OPTIONAL retains courses with zero benefit.
+
+
+\textbf{Query.} \texttt{queries/cq4-alex-morgan.rq}
+
+\lstinputlisting[style=query,firstline=2]{queries/cq4-alex-morgan.rq}
+\resultlabel
+
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.43\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}@{}}
+\toprule
+\textbf{Course} & \textbf{Alex} & \textbf{Jordan} & \textbf{Sam} \\ \midrule
+Business Intelligence Essentials & 2 & 2 & \textbf{4} \\
+Cloud Foundations & 0 & 0 & 1 \\
+Containers and Delivery Pipelines & 0 & 0 & 1 \\
+Frontend Development & 1 & 3 & 2 \\
+IT Support Essentials & 2 & 2 & 1 \\
+Java Backend Development & 1 & 2 & 1 \\
+Python Backend Development & \textbf{3} & \textbf{4} & 1 \\
+Test Automation with Python & 2 & 3 & 1 \\
+\bottomrule
+\end{tabular}
+}
+
+\textit{Cells show additional posting counts.}\par
+
+
+Python Backend Development is the best course by additional posting count for Alex (3) and Jordan (4). Business Intelligence Essentials is best for Sam (4). A zero means that the course unlocks no complete new match, even if it teaches a useful skill.
+
+\clearpage
+\cqheading{5}{Additional postings after a selected course}
+
+\textbf{Question.} Which specific additional postings would become accessible to the candidate after taking a selected course?
+
+Explain the CQ4 recommendation by listing the additional postings, their companies, salaries, work modes, and relevant skills gained. The selected courses are Python Backend Development for Alex and Jordan, and Business Intelligence Essentials for Sam.
+
+
+\textbf{Query.} \texttt{queries/cq5-alex-morgan.rq}
+
+\lstinputlisting[style=query,firstline=2]{queries/cq5-alex-morgan.rq}
+\resultlabel
+
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.39\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}@{}}
+\toprule
+\textbf{Candidate} & \textbf{Posting / company} & \textbf{Salary / mode} & \textbf{Skills gained} \\ \midrule
+Alex Morgan & API Integration Developer\newline {\footnotesize Northstar Software} & 2,800\newline remote & REST APIs, Python \\
+ & Data Automation Developer\newline {\footnotesize InsightWorks Tech} & 2,600\newline remote & Python \\
+ & Python Backend Developer\newline {\footnotesize Northstar Software} & 3,200\newline remote & REST APIs, Python \\
+Jordan Lee & API Integration Developer\newline {\footnotesize Northstar Software} & 2,800\newline remote & REST APIs, Python \\
+ & API QA Tester\newline {\footnotesize QualityBridge Labs} & 2,200\newline remote & REST APIs \\
+ & Data Automation Developer\newline {\footnotesize InsightWorks Tech} & 2,600\newline remote & Python \\
+ & Python Backend Developer\newline {\footnotesize Northstar Software} & 3,200\newline remote & REST APIs, Python \\
+Sam Taylor & Business Intelligence Analyst\newline {\footnotesize InsightWorks Tech} & 2,500\newline hybrid & Power BI, SQL, Excel \\
+ & Data Automation Developer\newline {\footnotesize InsightWorks Tech} & 2,600\newline remote & SQL \\
+ & Reporting Assistant\newline {\footnotesize InsightWorks Tech} & 1,700\newline on-site & SQL, Excel \\
+ & SQL Support Assistant\newline {\footnotesize Northstar Software} & 1,600\newline hybrid & SQL \\
+\bottomrule
+\end{tabular}
+}
+
+
+These are the specific postings counted by the best courses in CQ4: three for Alex, four for Jordan, and four for Sam. Skills already in the profile are excluded from the gained-skills column. Salaries are gross EUR per month.
+
+\clearpage
+\cqheading{6}{Most frequently required skills}
+
+\textbf{Question.} Which skills are required by the largest number of job postings?
+
+Count distinct postings requiring each skill, across the whole dataset. This question is independent of candidates and has one query.
+
+
+\textbf{Query.} \texttt{queries/cq6.rq}
+
+\lstinputlisting[style=query,firstline=2]{queries/cq6.rq}
+\resultlabel
+
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}@{}}
+\toprule
+\textbf{Skill} & \textbf{Postings} & \textbf{Skill (continued)} & \textbf{Postings} \\ \midrule
+Git & 15 & Excel & 2 \\
+SQL & 8 & JavaScript & 2 \\
+Linux & 5 & Networking & 2 \\
+Python & 5 & Selenium & 2 \\
+REST APIs & 5 & CI/CD & 1 \\
+Manual testing & 4 & Java & 1 \\
+CSS & 3 & Power BI & 1 \\
+HTML & 3 & React & 1 \\
+AWS & 2 & Security fundamentals & 1 \\
+Docker & 2 & Terraform & 1 \\
+\bottomrule
+\end{tabular}
+}
+
+\textit{Read down the left pair of columns, then down the right pair, following the query ranking.}\par
+
+
+Git is the most common requirement (15 postings), followed by SQL (8). These are dataset frequencies, rather than evidence of demand across the actual IT labour market.
+
+\clearpage
+\cqheading{7}{Lowest price per additional posting}
+
+\textbf{Question.} Which course has the lowest price per additional accessible posting?
+
+Divide the course price by its number of additional accessible postings. Only courses with a positive benefit are included, so the denominator cannot be zero. Lower values are better.
+
+
+\textbf{Query.} \texttt{queries/cq7-alex-morgan.rq}
+
+\lstinputlisting[style=query,firstline=2]{queries/cq7-alex-morgan.rq}
+\resultlabel
+
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.4\linewidth}>{\raggedright\arraybackslash}p{0.115\linewidth}>{\raggedright\arraybackslash}p{0.115\linewidth}>{\raggedright\arraybackslash}p{0.115\linewidth}>{\raggedright\arraybackslash}p{0.115\linewidth}@{}}
+\toprule
+\textbf{Course} & \textbf{Price EUR} & \textbf{Alex} & \textbf{Jordan} & \textbf{Sam} \\ \midrule
+Business Intelligence Essentials & 150 & 2 / 75.00 & 2 / 75.00 & 4 / 37.50 \\
+Cloud Foundations & 0 & --- & --- & \textbf{1 / 0.00} \\
+Containers and Delivery Pipelines & 160 & --- & --- & 1 / 160.00 \\
+Frontend Development & 240 & 1 / 240.00 & 3 / 80.00 & 2 / 120.00 \\
+IT Support Essentials & 90 & \textbf{2 / 45.00} & 2 / 45.00 & 1 / 90.00 \\
+Java Backend Development & 200 & 1 / 200.00 & 2 / 100.00 & 1 / 200.00 \\
+Python Backend Development & 180 & 3 / 60.00 & 4 / 45.00 & 1 / 180.00 \\
+Test Automation with Python & 120 & 2 / 60.00 & \textbf{3 / 40.00} & 1 / 120.00 \\
+\bottomrule
+\end{tabular}
+}
+
+\textit{Candidate cells: additional posting count / EUR per additional posting. Price is the full course price.}\par
+
+
+IT Support Essentials is cheapest per new posting for Alex (45 EUR). Test Automation with Python is best for Jordan (40 EUR). For Sam, the free Cloud Foundations course unlocks one posting, giving a ratio of 0 EUR. These choices differ from the count-based recommendations in CQ4.
+
+\clearpage
+\cqheading{8}{Average missing skills by company}
+
+\textbf{Question.} On average, how many required skills is the candidate missing for postings from each company?
+
+Count missing skills for each posting, including zero, then average those counts within each company. Lower values mean the recorded profile is closer to that company's postings.
+
+
+\textbf{Query.} \texttt{queries/cq8-alex-morgan.rq}
+
+\lstinputlisting[style=query,firstline=2]{queries/cq8-alex-morgan.rq}
+\resultlabel
+
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.14\linewidth}@{}}
+\toprule
+\textbf{Company} & \textbf{Postings} & \textbf{Alex} & \textbf{Jordan} & \textbf{Sam} \\ \midrule
+BrightWeb Studio & 4 & \textbf{1.25} & 2.50 & 2.75 \\
+CloudNest Systems & 4 & 2.75 & 2.75 & \textbf{1.75} \\
+InsightWorks Tech & 4 & 1.75 & 1.75 & 2.00 \\
+Northstar Software & 4 & 1.50 & 1.50 & \textbf{1.75} \\
+QualityBridge Labs & 4 & 2.00 & \textbf{1.25} & 2.00 \\
+\bottomrule
+\end{tabular}
+}
+
+\textit{Candidate cells show the average number of missing skills per posting. Rows are alphabetical; the lowest average in each candidate column is bold.}\par
+
+
+Each company contributes four postings. Alex is closest to BrightWeb Studio, Jordan to QualityBridge Labs, and Sam equally to CloudNest Systems and Northstar Software. Averages use all four postings, including those with no missing skill.
+
+\clearpage
+\cqheading{9}{Highest average salary after a course}
+
+\textbf{Question.} Which course makes accessible the additional postings with the highest average salary?
+
+For each course with a positive benefit, count its additional postings and average their gross monthly salaries. Round the average to whole EUR. Higher salary, rather than the number of postings, determines the ranking.
+
+
+\textbf{Query.} \texttt{queries/cq9-alex-morgan.rq}
+
+\lstinputlisting[style=query,firstline=2]{queries/cq9-alex-morgan.rq}
+\resultlabel
+
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.43\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}@{}}
+\toprule
+\textbf{Course} & \textbf{Alex} & \textbf{Jordan} & \textbf{Sam} \\ \midrule
+Business Intelligence Essentials & 2 / 2,100 & 2 / 2,100 & 4 / 2,100 \\
+Cloud Foundations & --- & --- & 1 / 2,400 \\
+Containers and Delivery Pipelines & --- & --- & 1 / 2,700 \\
+Frontend Development & 1 / 2,900 & 3 / 2,167 & 2 / 2,300 \\
+IT Support Essentials & 2 / 2,050 & 2 / 2,050 & 1 / 2,300 \\
+Java Backend Development & \textbf{1 / 3,300} & \textbf{2 / 2,750} & \textbf{1 / 2,800} \\
+Python Backend Development & 3 / 2,867 & 4 / 2,700 & \textbf{1 / 2,800} \\
+Test Automation with Python & 2 / 2,450 & 3 / 2,533 & 1 / 2,300 \\
+\bottomrule
+\end{tabular}
+}
+
+\textit{Candidate cells: additional posting count / average gross monthly salary in EUR.}\par
+
+
+Java Backend Development has the highest average additional-posting salary for Alex (3,300 EUR) and Jordan (2,750 EUR). For Sam, Java Backend Development and Python Backend Development tie at 2,800 EUR. These rankings differ from CQ4 because a smaller set of postings can have a higher average salary.
+
+
+\clearpage
+\section{SHACL validation}
+OWL logical consistency and data completeness are different checks. Under open-world semantics, a posting without a salary may simply have an unknown salary. Our ontology also allows multiple employers; SHACL checks the rule that the submitted record has exactly one. The shapes validate the recorded graph using explicit types.
+
+\texttt{shapes.ttl} defines four node shapes and two shared property shapes. Each constraint has a readable \texttt{sh:message}. The following table describes every shape; the complete executable definitions accompany the report.
+
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.7\linewidth}@{}}
+\toprule
+\textbf{Shape} & \textbf{Meaning} \\ \midrule
+\texttt{JobPostingShape} & Exactly one Company employer; at least one required Skill; exactly one decimal salary greater than zero; exactly one work mode from remote, hybrid, or on-site. Uses the shared name and website checks. \\
+\texttt{CourseShape} & Exactly one decimal price at least zero; exactly one positive decimal duration; exactly one CourseProvider; at least one taught Skill. Uses the shared name and website checks. \\
+\texttt{CandidateShape} & Exactly one name through the shared check; every recorded skill must be a Skill. A separate minimum-one-skill check has severity Warning, so an empty skill profile does not change the severity of the type check. \\
+\texttt{SkillShape} & Closed, ignoring rdf:type. Only name, description, skos:exactMatch, and skos:broadMatch are allowed. Description is an optional single string. ESCO mappings must be IRIs in the ESCO skill namespace; exactMatch has at most one value. \\
+\texttt{NameProperty} & Exactly one name, with datatype xsd:string. \\
+\texttt{WebsiteProperty} & Optional, at most one value, with datatype xsd:anyURI and an http:// or https:// prefix. \\
+\bottomrule
+\end{tabular}
+}
+
+
+\textbf{Validation results.} The main \texttt{data.ttl} conforms, with zero validation results. The test combines it with \texttt{data-invalid.ttl}, whose six deliberately broken records refer to existing objects. That combined graph does not conform: its report has \textbf{18 results, comprising 17 violations and 1 warning}. Multiple constraints can report one erroneous value; for example, a salary stored as a string fails both its datatype and numerical comparison checks.
+
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.43\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}@{}}
+\toprule
+\textbf{Invalid record} & \textbf{Planted errors} & \textbf{SHACL constraints} \\ \midrule
+job-21 & No required skill; invalid work mode. & minCount; in \\
+job-22 & Two employers, one only a provider; string salary; website without http(s). & maxCount; class; datatype; minExclusive; pattern \\
+data-engineering-basics & Negative price; no duration; wrong provider type; a posting used as a taught skill. & minInclusive; minCount; class (twice) \\
+casey-novak & Two names; no recorded skill. & maxCount; minCount (Warning) \\
+kotlin & No name; literal exactMatch; a disallowed price property. & minCount; nodeKind; pattern; closed \\
+rust & exactMatch points to Wikidata rather than ESCO. & pattern \\
+\bottomrule
+\end{tabular}
+}
+
+
+Reports are stored as \texttt{results/shacl-report-data.ttl} and \texttt{results/shacl-report-invalid.ttl}. The deliberately invalid records are separate from the main dataset and are not used by the competency queries.
+\end{document}
