@@ -56,7 +56,7 @@
 Graph Data, semester project\\[3pt]
 Ond\v{r}ej Zetek and Filip Karika \quad | \quad December 2026
 \end{center}
-This report explains a knowledge graph that helps a person entering IT or changing specialization choose a course. The accompanying project contains \texttt{ontology.ttl}, \texttt{data.ttl}, SPARQL queries in \texttt{queries/}, their JSON results in \texttt{results/}, \texttt{shapes.ttl}, and deliberately invalid test data in \texttt{data-invalid.ttl}.
+This report explains a knowledge graph that helps a person entering IT or changing specialization choose a course. The accompanying project contains \texttt{ontology.ttl}, \texttt{data.ttl}, SPARQL queries in \texttt{queries/}, their JSON results in \texttt{results/}, and \texttt{shapes.ttl}.
 
 \section{Domain and purpose}
 The graph connects candidates' skills, mandatory requirements of IT job postings, employers, courses, and course providers. It covers development, testing, analytics, systems administration, cloud, and security. Users include students, entry-level candidates, and professionals changing specialization.
@@ -128,7 +128,7 @@ We searched Linked Open Vocabularies (LOV) for skills, job postings, courses, es
 
 \textbf{Why keep local terms?} Separate hasSkill and requiresSkill properties make the distinction between a person's skills and a posting's requirements explicit. Our priceEUR property avoids extra Offer nodes when every price uses EUR. Numeric durationHours supports arithmetic without parsing an ISO 8601 duration. The local salaryEUR definition fixes both currency and period. We retain local skill identifiers where the documented ESCO search did not establish a suitable match; ESCO occupation profiles are also distinct from individual job advertisements.
 
-Sources consulted in the project's vocabulary research: \href{https://lov.linkeddata.es/}{LOV}, \href{https://schema.org/}{Schema.org}, \href{https://esco.ec.europa.eu/en/use-esco}{ESCO}, and the \href{https://www.w3.org/TR/skos-primer/}{W3C SKOS Primer}. Detailed search results and mappings are recorded in \texttt{03\_VOCABULARY\_RESEARCH.md}.
+Sources consulted in the project's vocabulary research: \href{https://lov.linkeddata.es/}{LOV}, \href{https://schema.org/}{Schema.org}, \href{https://esco.ec.europa.eu/en/use-esco}{ESCO}, and the \href{https://www.w3.org/TR/skos-primer/}{W3C SKOS Primer}.
 
 \section{Data}
 \texttt{data.ttl} has \textbf{407 triples describing 58 objects}: 3 candidates, 20 skills, 20 postings, 8 courses, and 7 organizations. These organizations comprise 5 companies and 3 providers; QualityBridge Labs has both roles. The data uses every local class and property.
@@ -514,7 +514,7 @@ OWL logical consistency and data completeness are different checks. Under open-w
 }
 
 
-\textbf{Validation results.} The main \texttt{data.ttl} conforms, with zero validation results. The test combines it with \texttt{data-invalid.ttl}, whose six deliberately broken records refer to existing objects. That combined graph does not conform: its report has \textbf{18 results, comprising 17 violations and 1 warning}. Multiple constraints can report one erroneous value; for example, a salary stored as a string fails both its datatype and numerical comparison checks.
+\textbf{Validation results.} The main \texttt{data.ttl} conforms, with zero validation results. A separate validation test used six deliberately broken records that refer to objects in the main dataset. That test produced a non-conforming report with \textbf{18 results, comprising 17 violations and 1 warning}. Multiple constraints can report one erroneous value; for example, a salary stored as a string fails both its datatype and numerical comparison checks.
 
 
 {\footnotesize
