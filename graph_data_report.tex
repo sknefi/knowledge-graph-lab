@@ -56,7 +56,7 @@
 Graph Data, semester project\\[3pt]
 Ond\v{r}ej Zetek and Filip Karika \quad | \quad December 2026
 \end{center}
-This report explains a knowledge graph that helps a person entering IT or changing specialization choose a course. The accompanying project contains \texttt{ontology.ttl}, \texttt{data.ttl}, SPARQL queries in \texttt{queries/}, their JSON results in \texttt{results/}, and \texttt{shapes.ttl}.
+This report explains a knowledge graph that helps a person entering IT or changing specialization choose a course. The accompanying project contains \texttt{ontology.ttl}, \texttt{data.ttl}, SPARQL queries in \texttt{queries/}, their JSON results in \texttt{results/}, \texttt{shapes.ttl}, and \texttt{data-invalid.ttl} for validation tests.
 
 \section{Domain and purpose}
 The graph connects candidates' skills, mandatory requirements of IT job postings, employers, courses, and course providers. It covers development, testing, analytics, systems administration, cloud, and security. Users include students, entry-level candidates, and professionals changing specialization.
@@ -514,7 +514,7 @@ OWL logical consistency and data completeness are different checks. Under open-w
 }
 
 
-\textbf{Validation results.} The main \texttt{data.ttl} conforms, with zero validation results. A separate validation test used six deliberately broken records that refer to objects in the main dataset. That test produced a non-conforming report with \textbf{18 results, comprising 17 violations and 1 warning}. Multiple constraints can report one erroneous value; for example, a salary stored as a string fails both its datatype and numerical comparison checks.
+\textbf{Validation results.} The main \texttt{data.ttl} conforms, with zero validation results. The separate test file \texttt{data-invalid.ttl} contains six deliberately broken records that refer to objects in the main dataset. Validating it together with \texttt{data.ttl} produced a non-conforming report with \textbf{18 results, comprising 17 violations and 1 warning}. Multiple constraints can report one erroneous value; for example, a salary stored as a string fails both its datatype and numerical comparison checks.
 
 
 {\footnotesize
@@ -535,4 +535,9 @@ rust & exactMatch points to Wikidata rather than ESCO. & pattern \\
 
 
 Reports are stored as \texttt{results/shacl-report-data.ttl} and \texttt{results/shacl-report-invalid.ttl}. The deliberately invalid records are separate from the main dataset and are not used by the competency queries.
+Reproduce the validation checks from the project directory:
+\begin{lstlisting}[style=query,language={}]
+shacl validate --shapes shapes.ttl --data data.ttl
+shacl validate --shapes shapes.ttl --data data.ttl --data data-invalid.ttl
+\end{lstlisting}
 \end{document}
