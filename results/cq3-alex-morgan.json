@@ -1,22 +1,57 @@
-{ "head": {
-    "vars": [ "courseName" , "missingSkillsTaught" , "skills" ]
-  } ,
+{
+  "head": {
+    "vars": [
+      "courseName",
+      "missingSkillsTaught",
+      "skills"
+    ]
+  },
   "results": {
     "bindings": [
-      { 
-        "courseName": { "type": "literal" , "value": "Python Backend Development" } ,
-        "missingSkillsTaught": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "2" } ,
-        "skills": { "type": "literal" , "value": "REST APIs, Python" }
-      } ,
-      { 
-        "courseName": { "type": "literal" , "value": "Java Backend Development" } ,
-        "missingSkillsTaught": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "1" } ,
-        "skills": { "type": "literal" , "value": "REST APIs" }
-      } ,
-      { 
-        "courseName": { "type": "literal" , "value": "Test Automation with Python" } ,
-        "missingSkillsTaught": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "1" } ,
-        "skills": { "type": "literal" , "value": "Python" }
+      {
+        "courseName": {
+          "type": "literal",
+          "value": "Python Backend Development"
+        },
+        "missingSkillsTaught": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "2"
+        },
+        "skills": {
+          "type": "literal",
+          "value": "REST APIs, Python"
+        }
+      },
+      {
+        "courseName": {
+          "type": "literal",
+          "value": "Java Backend Development"
+        },
+        "missingSkillsTaught": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1"
+        },
+        "skills": {
+          "type": "literal",
+          "value": "REST APIs"
+        }
+      },
+      {
+        "courseName": {
+          "type": "literal",
+          "value": "Test Automation with Python"
+        },
+        "missingSkillsTaught": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "value": "1"
+        },
+        "skills": {
+          "type": "literal",
+          "value": "Python"
+        }
       }
     ]
   }

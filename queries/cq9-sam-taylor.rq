@@ -6,9 +6,9 @@ SELECT ?courseName (COUNT(?posting) AS ?additionalPostings)
        (ROUND(AVG(?salaryEUR)) AS ?avgSalaryEUR)
 WHERE {
   VALUES ?cand { data:sam-taylor }
-  ?course a onto:Course ;
+  ?course a         onto:Course ;
           onto:name ?courseName .
-  ?posting a onto:JobPosting ;
+  ?posting a              onto:JobPosting ;
            onto:salaryEUR ?salaryEUR .
   FILTER EXISTS {
     ?posting onto:requiresSkill ?s1 .

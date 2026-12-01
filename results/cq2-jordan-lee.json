@@ -1,13 +1,22 @@
-{ "head": {
-    "vars": [ "skillName" ]
-  } ,
+{
+  "head": {
+    "vars": [
+      "skillName"
+    ]
+  },
   "results": {
     "bindings": [
-      { 
-        "skillName": { "type": "literal" , "value": "Python" }
-      } ,
-      { 
-        "skillName": { "type": "literal" , "value": "Selenium" }
+      {
+        "skillName": {
+          "type": "literal",
+          "value": "Python"
+        }
+      },
+      {
+        "skillName": {
+          "type": "literal",
+          "value": "Selenium"
+        }
       }
     ]
   }

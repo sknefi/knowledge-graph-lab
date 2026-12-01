@@ -11,7 +11,7 @@ WHERE {
   ?skill onto:name ?skillName .
   FILTER NOT EXISTS { ?cand onto:hasSkill ?skill }
   ?course onto:teachesSkill ?skill ;
-          onto:name ?courseName .
+          onto:name         ?courseName .
 }
 GROUP BY ?course ?courseName
 ORDER BY DESC(?missingSkillsTaught) ?courseName

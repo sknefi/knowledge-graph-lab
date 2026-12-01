@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1830" height="1080" viewBox="0 0 1830 1080" role="img" aria-labelledby="title description">
+<title id="title">IT jobs, skills and courses: complete class diagram</title>
+<desc id="description">Seven ontology classes with all seven datatype properties shown wherever applicable, five object-property arrows and two subclass arrows. Company and CourseProvider display inherited attributes. Skill also lists the two external SKOS mapping links used in the dataset.</desc>
+<defs>
+  <marker id="object-arrow" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4.5 L0,9 Z" fill="#334e68"/></marker>
+  <marker id="inheritance-arrow" markerWidth="20" markerHeight="18" refX="19" refY="9" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L19,9 L1,17 Z" fill="white" stroke="#64748b" stroke-width="1.7"/></marker>
+</defs>
+<style>
+  .title {font:700 34px Arial,sans-serif;fill:#142337}
+  .subtitle {font:19px Arial,sans-serif;fill:#526477}
+  .class-name {font:700 25px Arial,sans-serif;fill:#142337}
+  .attribute {font:21px 'DejaVu Sans Mono',monospace;fill:#203348}
+  .type {font:20px 'DejaVu Sans Mono',monospace;fill:#526477}
+  .inherited {fill:#718096}
+  .small {font:16px Arial,sans-serif;fill:#66788a}
+  .section-label {font:700 15px Arial,sans-serif;letter-spacing:0.7px;fill:#63798b}
+  .relation {font:600 19px 'DejaVu Sans Mono',monospace;fill:#334e68;paint-order:stroke;stroke:white;stroke-width:8px;stroke-linejoin:round}
+  .inheritance-label {font:17px Arial,sans-serif;fill:#64748b}
+  .note {font:18px Arial,sans-serif;fill:#526477}
+</style>
+<rect width="1830" height="1080" fill="white"/>
+<text x="60" y="61" class="title">IT Jobs, Skills &amp; Courses</text>
+<text x="60" y="94" class="subtitle">Complete class diagram with all attributes and relationships</text>
+<rect x="1380" y="34" width="390" height="43" rx="21" fill="#f0f4f8"/>
+<text x="1575" y="62" text-anchor="middle" style="font:600 18px Arial,sans-serif;fill:#526477">7 classes · 12 domain properties</text>
+
+<g id="Candidate"><rect x="60" y="185" width="290" height="176" rx="8" fill="white" stroke="#90a3b4" stroke-width="1.5"/>
+<path d="M68,185 H342 Q350,185 350,193 V239 H60 V193 Q60,185 68,185 Z" fill="#e7f0fc"/>
+<line x1="60" y1="239" x2="350" y2="239" stroke="#c4d0dc"/>
+<text x="205.0" y="221" text-anchor="middle" class="class-name">Candidate</text>
+<text x="82" y="274" class="attribute">name</text>
+<text x="328" y="274" text-anchor="end" class="type">string</text>
+<text x="82" y="310" class="attribute">description</text>
+<text x="328" y="310" text-anchor="end" class="type">string</text>
+</g>
+<g id="Skill"><rect x="490" y="145" width="340" height="290" rx="8" fill="white" stroke="#90a3b4" stroke-width="1.5"/>
+<path d="M498,145 H822 Q830,145 830,153 V199 H490 V153 Q490,145 498,145 Z" fill="#e6f3ed"/>
+<line x1="490" y1="199" x2="830" y2="199" stroke="#c4d0dc"/>
+<text x="660.0" y="181" text-anchor="middle" class="class-name">Skill</text>
+<text x="512" y="234" class="attribute">name</text>
+<text x="808" y="234" text-anchor="end" class="type">string</text>
+<text x="512" y="270" class="attribute">description</text>
+<text x="808" y="270" text-anchor="end" class="type">string</text>
+<line x1="490" y1="296" x2="830" y2="296" stroke="#d5e0db"/>
+<text x="512" y="322" class="section-label">EXTERNAL SKILL LINKS</text>
+<text x="512" y="358" class="attribute">skos:exactMatch</text>
+<text x="808" y="358" text-anchor="end" class="type">IRI</text>
+<text x="512" y="394" class="attribute">skos:broadMatch</text>
+<text x="808" y="394" text-anchor="end" class="type">IRI</text>
+</g>
+<g id="Course"><rect x="985" y="145" width="340" height="266" rx="8" fill="white" stroke="#90a3b4" stroke-width="1.5"/>
+<path d="M993,145 H1317 Q1325,145 1325,153 V199 H985 V153 Q985,145 993,145 Z" fill="#eee9fb"/>
+<line x1="985" y1="199" x2="1325" y2="199" stroke="#c4d0dc"/>
+<text x="1155.0" y="181" text-anchor="middle" class="class-name">Course</text>
+<text x="1007" y="234" class="attribute">name</text>
+<text x="1303" y="234" text-anchor="end" class="type">string</text>
+<text x="1007" y="270" class="attribute">description</text>
+<text x="1303" y="270" text-anchor="end" class="type">string</text>
+<text x="1007" y="306" class="attribute">priceEUR</text>
+<text x="1303" y="306" text-anchor="end" class="type">decimal</text>
+<text x="1007" y="342" class="attribute">durationHours</text>
+<text x="1303" y="342" text-anchor="end" class="type">decimal</text>
+<text x="1007" y="378" class="attribute">website</text>
+<text x="1303" y="378" text-anchor="end" class="type">anyURI</text>
+</g>
+<g id="CourseProvider"><rect x="1470" y="145" width="300" height="206" rx="8" fill="white" stroke="#90a3b4" stroke-width="1.5"/>
+<path d="M1478,145 H1762 Q1770,145 1770,153 V199 H1470 V153 Q1470,145 1478,145 Z" fill="#edf1f6"/>
+<line x1="1470" y1="199" x2="1770" y2="199" stroke="#c4d0dc"/>
+<text x="1620.0" y="181" text-anchor="middle" class="class-name">CourseProvider</text>
+<text x="1492" y="234" class="attribute inherited">name</text>
+<text x="1748" y="234" text-anchor="end" class="type inherited">string</text>
+<text x="1492" y="270" class="attribute inherited">description</text>
+<text x="1748" y="270" text-anchor="end" class="type inherited">string</text>
+<text x="1492" y="306" class="attribute inherited">website</text>
+<text x="1748" y="306" text-anchor="end" class="type inherited">anyURI</text>
+<text x="1492" y="336" class="small">inherited from Organization</text>
+</g>
+<g id="JobPosting"><rect x="450" y="625" width="380" height="266" rx="8" fill="white" stroke="#90a3b4" stroke-width="1.5"/>
+<path d="M458,625 H822 Q830,625 830,633 V679 H450 V633 Q450,625 458,625 Z" fill="#fbefda"/>
+<line x1="450" y1="679" x2="830" y2="679" stroke="#c4d0dc"/>
+<text x="640.0" y="661" text-anchor="middle" class="class-name">JobPosting</text>
+<text x="472" y="714" class="attribute">name</text>
+<text x="808" y="714" text-anchor="end" class="type">string</text>
+<text x="472" y="750" class="attribute">description</text>
+<text x="808" y="750" text-anchor="end" class="type">string</text>
+<text x="472" y="786" class="attribute">salaryEUR</text>
+<text x="808" y="786" text-anchor="end" class="type">decimal</text>
+<text x="472" y="822" class="attribute">workMode</text>
+<text x="808" y="822" text-anchor="end" class="type">string</text>
+<text x="472" y="858" class="attribute">website</text>
+<text x="808" y="858" text-anchor="end" class="type">anyURI</text>
+</g>
+<g id="Company"><rect x="1005" y="665" width="320" height="206" rx="8" fill="white" stroke="#90a3b4" stroke-width="1.5"/>
+<path d="M1013,665 H1317 Q1325,665 1325,673 V719 H1005 V673 Q1005,665 1013,665 Z" fill="#edf1f6"/>
+<line x1="1005" y1="719" x2="1325" y2="719" stroke="#c4d0dc"/>
+<text x="1165.0" y="701" text-anchor="middle" class="class-name">Company</text>
+<text x="1027" y="754" class="attribute inherited">name</text>
+<text x="1303" y="754" text-anchor="end" class="type inherited">string</text>
+<text x="1027" y="790" class="attribute inherited">description</text>
+<text x="1303" y="790" text-anchor="end" class="type inherited">string</text>
+<text x="1027" y="826" class="attribute inherited">website</text>
+<text x="1303" y="826" text-anchor="end" class="type inherited">anyURI</text>
+<text x="1027" y="856" class="small">inherited from Organization</text>
+</g>
+<g id="Organization"><rect x="1470" y="665" width="300" height="206" rx="8" fill="white" stroke="#90a3b4" stroke-width="1.5"/>
+<path d="M1478,665 H1762 Q1770,665 1770,673 V719 H1470 V673 Q1470,665 1478,665 Z" fill="#e5edf4"/>
+<line x1="1470" y1="719" x2="1770" y2="719" stroke="#c4d0dc"/>
+<text x="1620.0" y="701" text-anchor="middle" class="class-name">Organization</text>
+<text x="1492" y="754" class="attribute">name</text>
+<text x="1748" y="754" text-anchor="end" class="type">string</text>
+<text x="1492" y="790" class="attribute">description</text>
+<text x="1748" y="790" text-anchor="end" class="type">string</text>
+<text x="1492" y="826" class="attribute">website</text>
+<text x="1748" y="826" text-anchor="end" class="type">anyURI</text>
+</g>
+<path d="M350 245 H490" fill="none" stroke="#334e68" stroke-width="2.3" marker-end="url(#object-arrow)"/>
+<text x="420" y="228" text-anchor="middle" class="relation">hasSkill</text>
+<path d="M985 245 H830" fill="none" stroke="#334e68" stroke-width="2.3" marker-end="url(#object-arrow)"/>
+<text x="907" y="228" text-anchor="middle" class="relation">teachesSkill</text>
+<path d="M1325 245 H1470" fill="none" stroke="#334e68" stroke-width="2.3" marker-end="url(#object-arrow)"/>
+<text x="1397" y="228" text-anchor="middle" class="relation">providedBy</text>
+<path d="M640 625 V435" fill="none" stroke="#334e68" stroke-width="2.3" marker-end="url(#object-arrow)"/>
+<text x="748" y="532" text-anchor="middle" class="relation">requiresSkill</text>
+<path d="M830 765 H1005" fill="none" stroke="#334e68" stroke-width="2.3" marker-end="url(#object-arrow)"/>
+<text x="917" y="747" text-anchor="middle" class="relation">offeredBy</text>
+<path d="M1325 765 H1470" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#inheritance-arrow)"/>
+<text x="1397.5" y="748" text-anchor="middle" class="inheritance-label">subClassOf</text>
+<path d="M1620 351 V665" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#inheritance-arrow)"/>
+<text x="1635" y="515" class="inheritance-label">subClassOf</text>
+<line x1="60" y1="938" x2="1770" y2="938" stroke="#d8e1e9"/>
+<path d="M65 970 H123" stroke="#334e68" stroke-width="2.3" marker-end="url(#object-arrow)"/>
+<text x="139" y="977" class="note">Object property: domain → range</text>
+<path d="M665 970 H723" stroke="#64748b" stroke-width="2" marker-end="url(#inheritance-arrow)"/>
+<text x="739" y="977" class="note">Inheritance: subClassOf</text>
+<text x="1220" y="977" class="note" fill="#718096">Grey attributes are inherited.</text>
+<text x="60" y="1021" class="note">Company and CourseProvider may be the same organization. SHACL defines required values and counts.</text>
+<text x="60" y="1053" class="small">Types use the XSD namespace. The two SKOS links reference external skill concepts and are separate from the 12 domain properties.</text>
+</svg>

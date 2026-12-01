@@ -5,7 +5,7 @@ PREFIX data: <https://example.org/it-learning/data/>
 SELECT ?courseName (COUNT(DISTINCT ?posting) AS ?additionalPostings)
 WHERE {
   VALUES ?cand { data:sam-taylor }
-  ?course a onto:Course ;
+  ?course a         onto:Course ;
           onto:name ?courseName .
   OPTIONAL {
     ?posting a onto:JobPosting .

@@ -1,35 +1,106 @@
-{ "head": {
-    "vars": [ "postingName" , "companyName" , "salaryEUR" , "workMode" , "skillsGained" ]
-  } ,
+{
+  "head": {
+    "vars": [
+      "postingName",
+      "companyName",
+      "salaryEUR",
+      "workMode",
+      "skillsGained"
+    ]
+  },
   "results": {
     "bindings": [
-      { 
-        "postingName": { "type": "literal" , "value": "Business Intelligence Analyst" } ,
-        "companyName": { "type": "literal" , "value": "InsightWorks Tech" } ,
-        "salaryEUR": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#decimal" , "value": "2500.0" } ,
-        "workMode": { "type": "literal" , "value": "hybrid" } ,
-        "skillsGained": { "type": "literal" , "value": "Power BI, SQL, Excel" }
-      } ,
-      { 
-        "postingName": { "type": "literal" , "value": "Data Automation Developer" } ,
-        "companyName": { "type": "literal" , "value": "InsightWorks Tech" } ,
-        "salaryEUR": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#decimal" , "value": "2600.0" } ,
-        "workMode": { "type": "literal" , "value": "remote" } ,
-        "skillsGained": { "type": "literal" , "value": "SQL" }
-      } ,
-      { 
-        "postingName": { "type": "literal" , "value": "Reporting Assistant" } ,
-        "companyName": { "type": "literal" , "value": "InsightWorks Tech" } ,
-        "salaryEUR": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#decimal" , "value": "1700.0" } ,
-        "workMode": { "type": "literal" , "value": "on-site" } ,
-        "skillsGained": { "type": "literal" , "value": "SQL, Excel" }
-      } ,
-      { 
-        "postingName": { "type": "literal" , "value": "SQL Support Assistant" } ,
-        "companyName": { "type": "literal" , "value": "Northstar Software" } ,
-        "salaryEUR": { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#decimal" , "value": "1600.0" } ,
-        "workMode": { "type": "literal" , "value": "hybrid" } ,
-        "skillsGained": { "type": "literal" , "value": "SQL" }
+      {
+        "postingName": {
+          "type": "literal",
+          "value": "Business Intelligence Analyst"
+        },
+        "companyName": {
+          "type": "literal",
+          "value": "InsightWorks Tech"
+        },
+        "salaryEUR": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "value": "2500.0"
+        },
+        "workMode": {
+          "type": "literal",
+          "value": "hybrid"
+        },
+        "skillsGained": {
+          "type": "literal",
+          "value": "Power BI, SQL, Excel"
+        }
+      },
+      {
+        "postingName": {
+          "type": "literal",
+          "value": "Data Automation Developer"
+        },
+        "companyName": {
+          "type": "literal",
+          "value": "InsightWorks Tech"
+        },
+        "salaryEUR": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "value": "2600.0"
+        },
+        "workMode": {
+          "type": "literal",
+          "value": "remote"
+        },
+        "skillsGained": {
+          "type": "literal",
+          "value": "SQL"
+        }
+      },
+      {
+        "postingName": {
+          "type": "literal",
+          "value": "Reporting Assistant"
+        },
+        "companyName": {
+          "type": "literal",
+          "value": "InsightWorks Tech"
+        },
+        "salaryEUR": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "value": "1700.0"
+        },
+        "workMode": {
+          "type": "literal",
+          "value": "on-site"
+        },
+        "skillsGained": {
+          "type": "literal",
+          "value": "SQL, Excel"
+        }
+      },
+      {
+        "postingName": {
+          "type": "literal",
+          "value": "SQL Support Assistant"
+        },
+        "companyName": {
+          "type": "literal",
+          "value": "Northstar Software"
+        },
+        "salaryEUR": {
+          "type": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "value": "1600.0"
+        },
+        "workMode": {
+          "type": "literal",
+          "value": "hybrid"
+        },
+        "skillsGained": {
+          "type": "literal",
+          "value": "SQL"
+        }
       }
     ]
   }
